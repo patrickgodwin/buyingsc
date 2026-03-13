@@ -1,0 +1,1211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PCS to South Carolina | Patrick Godwin, REALTOR® | Military Relocation Expert</title>
+    <meta name="description" content="PCSing to South Carolina? Patrick Godwin has helped 500+ military families find their perfect home near Fort Jackson, Shaw AFB, MCAS Beaufort, McEntire JNGB & JB Charleston. VA loan specialist with 20 years experience.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --black-navy: #0a0f1e;
+            --navy: #1a2a4a;
+            --navy-light: #243556;
+            --gold: #b49b64;
+            --gold-light: #c9b078;
+            --gold-dark: #9a8354;
+            --white: #ffffff;
+            --white-80: rgba(255,255,255,0.8);
+            --white-60: rgba(255,255,255,0.6);
+            --white-40: rgba(255,255,255,0.4);
+            --white-20: rgba(255,255,255,0.2);
+            --white-10: rgba(255,255,255,0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--black-navy);
+            color: var(--white);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* UTILITY */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* FADE IN ANIMATION */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ========== TOP ALERT BAR ========== */
+        .alert-bar {
+            background: var(--navy);
+            padding: 12px 24px;
+            text-align: center;
+            font-size: 0.85rem;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            border-bottom: 1px solid var(--white-10);
+        }
+        .alert-bar span {
+            color: var(--white-80);
+        }
+        .alert-bar a {
+            color: var(--gold);
+            text-decoration: none;
+            font-weight: 700;
+            margin-left: 8px;
+        }
+        .alert-bar a:hover {
+            text-decoration: underline;
+        }
+
+        /* ========== HERO ========== */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 120px 24px 80px;
+            overflow: hidden;
+        }
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url('https://images.unsplash.com/photo-1569154941061-e231b4725ef1?w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(180deg, 
+                rgba(10,15,30,0.85) 0%, 
+                rgba(10,15,30,0.75) 50%, 
+                rgba(10,15,30,0.95) 100%);
+        }
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 1000px;
+        }
+        .hero-eyebrow {
+            display: inline-block;
+            color: var(--gold);
+            font-size: 0.95rem;
+            font-weight: 600;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 24px;
+            padding: 8px 0;
+            border-top: 1px solid var(--gold);
+            border-bottom: 1px solid var(--gold);
+        }
+        .hero h1 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(3.5rem, 10vw, 7rem);
+            line-height: 1.05;
+            letter-spacing: 2px;
+            margin-bottom: 28px;
+            text-shadow: 0 4px 60px rgba(0,0,0,0.5);
+        }
+        .hero-subtitle {
+            font-size: 1.25rem;
+            color: var(--white-80);
+            max-width: 700px;
+            margin: 0 auto 40px;
+            font-weight: 400;
+            line-height: 1.8;
+        }
+        .hero-cta {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 60px;
+        }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 18px 40px;
+            font-size: 1rem;
+            font-weight: 700;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-radius: 0;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+        .btn-gold {
+            background: var(--gold);
+            color: var(--black-navy);
+            border-color: var(--gold);
+        }
+        .btn-gold:hover {
+            background: var(--gold-light);
+            border-color: var(--gold-light);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 40px rgba(180,155,100,0.4);
+        }
+        .btn-outline {
+            background: transparent;
+            color: var(--white);
+            border-color: var(--white);
+        }
+        .btn-outline:hover {
+            background: var(--white);
+            color: var(--black-navy);
+            transform: translateY(-3px);
+        }
+
+        /* Scroll indicator */
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            color: var(--white-60);
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            animation: bounce 2s infinite;
+        }
+        .scroll-indicator::after {
+            content: '';
+            width: 1px;
+            height: 40px;
+            background: linear-gradient(to bottom, var(--gold), transparent);
+        }
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+            40% { transform: translateX(-50%) translateY(-10px); }
+            60% { transform: translateX(-50%) translateY(-5px); }
+        }
+
+        /* ========== STATS TICKER ========== */
+        .ticker-wrapper {
+            background: var(--navy);
+            overflow: hidden;
+            padding: 20px 0;
+            border-top: 1px solid var(--white-10);
+            border-bottom: 1px solid var(--white-10);
+        }
+        .ticker {
+            display: flex;
+            animation: ticker 30s linear infinite;
+        }
+        .ticker-content {
+            display: flex;
+            align-items: center;
+            white-space: nowrap;
+            padding-right: 60px;
+        }
+        .ticker-item {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.1rem;
+            letter-spacing: 3px;
+            color: var(--gold);
+            padding: 0 30px;
+        }
+        .ticker-dot {
+            width: 6px;
+            height: 6px;
+            background: var(--gold);
+            border-radius: 50%;
+        }
+        @keyframes ticker {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* ========== TRUST STATS ========== */
+        .trust-stats {
+            padding: 100px 24px;
+            background: var(--black-navy);
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+            max-width: 1100px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        .stat-item {
+            padding: 40px 20px;
+            border: 1px solid var(--white-10);
+            transition: all 0.3s ease;
+        }
+        .stat-item:hover {
+            border-color: var(--gold);
+            transform: translateY(-5px);
+        }
+        .stat-number {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 4rem;
+            color: var(--gold);
+            line-height: 1;
+            margin-bottom: 12px;
+        }
+        .stat-label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--white-80);
+        }
+
+        /* ========== WE KNOW PCS SECTION ========== */
+        .pcs-section {
+            padding: 120px 24px;
+            background: var(--navy);
+        }
+        .pcs-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .pcs-image {
+            position: relative;
+            aspect-ratio: 4/3;
+            overflow: hidden;
+        }
+        .pcs-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: brightness(0.8);
+        }
+        .pcs-image::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            border: 2px solid var(--gold);
+            margin: 20px;
+            pointer-events: none;
+        }
+        .pcs-content h2 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 3.5rem;
+            line-height: 1.1;
+            margin-bottom: 28px;
+            letter-spacing: 1px;
+        }
+        .pcs-content p {
+            color: var(--white-80);
+            font-size: 1.1rem;
+            line-height: 1.9;
+            margin-bottom: 20px;
+        }
+        .pcs-quote {
+            font-size: 1.25rem;
+            font-style: italic;
+            color: var(--gold);
+            padding: 24px 0;
+            border-left: 3px solid var(--gold);
+            padding-left: 24px;
+            margin: 32px 0;
+        }
+
+        /* ========== BASES COVERAGE ========== */
+        .bases-section {
+            padding: 120px 24px;
+            background: var(--black-navy);
+        }
+        .section-header {
+            text-align: center;
+            margin-bottom: 70px;
+        }
+        .section-header h2 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 3.5rem;
+            letter-spacing: 2px;
+            margin-bottom: 16px;
+        }
+        .section-header p {
+            color: var(--white-60);
+            font-size: 1.15rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .bases-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 24px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .base-card {
+            background: var(--navy);
+            padding: 36px;
+            border-top: 4px solid var(--gold);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .base-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, var(--gold) 0%, transparent 50%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .base-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 60px rgba(180,155,100,0.2);
+        }
+        .base-card:hover::before {
+            opacity: 0.05;
+        }
+        .base-card-content {
+            position: relative;
+            z-index: 1;
+        }
+        .base-icon {
+            font-size: 2rem;
+            margin-bottom: 16px;
+        }
+        .base-card h3 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.8rem;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+        .base-location {
+            color: var(--gold);
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 16px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .base-neighborhoods {
+            color: var(--white-60);
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+        .base-neighborhoods strong {
+            color: var(--white-80);
+        }
+
+        /* ========== VA LOAN SECTION ========== */
+        .va-section {
+            padding: 120px 24px;
+            background: linear-gradient(180deg, var(--navy) 0%, var(--black-navy) 100%);
+        }
+        .va-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        .va-card {
+            background: var(--black-navy);
+            border: 1px solid var(--white-10);
+            padding: 40px 28px;
+            text-align: center;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        .va-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--gold);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+        .va-card:hover {
+            border-color: var(--gold);
+            transform: translateY(-5px);
+        }
+        .va-card:hover::before {
+            transform: scaleX(1);
+        }
+        .va-icon {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+        .va-card h3 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.5rem;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+        }
+        .va-card p {
+            color: var(--white-60);
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        /* ========== LEAD CAPTURE FORM ========== */
+        .form-section {
+            padding: 120px 24px;
+            background: var(--black-navy);
+        }
+        .form-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: var(--navy);
+            padding: 50px;
+            border-top: 4px solid var(--gold);
+            box-shadow: 0 30px 80px rgba(0,0,0,0.4);
+        }
+        .form-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .form-header h2 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2.5rem;
+            letter-spacing: 2px;
+            margin-bottom: 12px;
+        }
+        .form-header p {
+            color: var(--white-60);
+            font-size: 1rem;
+        }
+        .form-group {
+            margin-bottom: 24px;
+        }
+        .form-group label {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--white-80);
+            margin-bottom: 10px;
+        }
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 16px 18px;
+            background: var(--black-navy);
+            border: 1px solid var(--white-20);
+            color: var(--white);
+            font-size: 1rem;
+            font-family: inherit;
+            transition: all 0.3s ease;
+        }
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: var(--white-40);
+        }
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--gold);
+            box-shadow: 0 0 0 3px rgba(180,155,100,0.2);
+        }
+        .form-group select {
+            cursor: pointer;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%23b49b64' viewBox='0 0 16 16'%3E%3Cpath d='M8 11L3 6h10l-5 5z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 16px center;
+        }
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        .btn-submit {
+            width: 100%;
+            padding: 20px;
+            font-size: 1.1rem;
+            margin-top: 10px;
+        }
+        .form-note {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 0.85rem;
+            color: var(--white-60);
+        }
+
+        /* ========== TESTIMONIALS ========== */
+        .testimonials-section {
+            padding: 120px 24px;
+            background: var(--navy);
+        }
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .testimonial-card {
+            background: var(--black-navy);
+            padding: 40px;
+            border: 1px solid var(--white-10);
+            position: relative;
+        }
+        .testimonial-stars {
+            color: var(--gold);
+            font-size: 1.2rem;
+            letter-spacing: 4px;
+            margin-bottom: 20px;
+        }
+        .testimonial-text {
+            font-size: 1rem;
+            line-height: 1.8;
+            color: var(--white-80);
+            margin-bottom: 24px;
+            font-style: italic;
+        }
+        .testimonial-author {
+            font-weight: 700;
+            color: var(--white);
+            margin-bottom: 4px;
+        }
+        .testimonial-detail {
+            font-size: 0.85rem;
+            color: var(--gold);
+        }
+
+        /* ========== PATRICK INTRO ========== */
+        .about-section {
+            padding: 120px 24px;
+            background: var(--black-navy);
+        }
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .about-content h2 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 3.5rem;
+            line-height: 1.1;
+            letter-spacing: 1px;
+            margin-bottom: 28px;
+        }
+        .about-content h2 span {
+            color: var(--gold);
+        }
+        .about-content p {
+            color: var(--white-80);
+            font-size: 1.1rem;
+            line-height: 1.9;
+            margin-bottom: 20px;
+        }
+        .about-image {
+            position: relative;
+            aspect-ratio: 3/4;
+            overflow: hidden;
+        }
+        .about-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(20%);
+        }
+        .about-image::before {
+            content: '';
+            position: absolute;
+            top: -20px;
+            right: -20px;
+            bottom: 20px;
+            left: 20px;
+            border: 2px solid var(--gold);
+            z-index: -1;
+        }
+
+        /* ========== FINAL CTA ========== */
+        .final-cta {
+            padding: 100px 24px;
+            background: var(--navy);
+            text-align: center;
+            position: relative;
+        }
+        .final-cta::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+        }
+        .final-cta h2 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 3.5rem;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+        }
+        .final-cta-phone {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 3rem;
+            color: var(--gold);
+            margin: 30px 0;
+            letter-spacing: 3px;
+        }
+        .final-cta-phone a {
+            color: var(--gold);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        .final-cta-phone a:hover {
+            text-shadow: 0 0 30px rgba(180,155,100,0.6);
+        }
+        .final-cta-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 40px;
+        }
+
+        /* ========== FOOTER ========== */
+        .footer {
+            background: var(--black-navy);
+            padding: 60px 24px 40px;
+            text-align: center;
+            border-top: 1px solid var(--white-10);
+        }
+        .footer-brand {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2rem;
+            letter-spacing: 4px;
+            margin-bottom: 24px;
+        }
+        .footer-links {
+            margin-bottom: 24px;
+        }
+        .footer-links a {
+            color: var(--white-60);
+            text-decoration: none;
+            margin: 0 16px;
+            font-size: 0.95rem;
+            transition: color 0.3s ease;
+        }
+        .footer-links a:hover {
+            color: var(--gold);
+        }
+        .footer-disclaimer {
+            font-size: 0.8rem;
+            color: var(--white-40);
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.7;
+        }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 1024px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .va-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+                max-width: 600px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 3rem;
+            }
+            .hero-subtitle {
+                font-size: 1.1rem;
+            }
+            .btn {
+                padding: 16px 30px;
+                font-size: 0.9rem;
+            }
+            .pcs-grid,
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            .pcs-content h2,
+            .about-content h2,
+            .section-header h2,
+            .final-cta h2 {
+                font-size: 2.5rem;
+            }
+            .bases-grid {
+                grid-template-columns: 1fr;
+            }
+            .stats-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 16px;
+            }
+            .stat-item {
+                padding: 24px 16px;
+            }
+            .stat-number {
+                font-size: 2.8rem;
+            }
+            .form-container {
+                padding: 36px 24px;
+            }
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            .final-cta-phone {
+                font-size: 2rem;
+            }
+            .pcs-image {
+                order: -1;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero {
+                padding: 100px 16px 60px;
+            }
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            .hero-eyebrow {
+                font-size: 0.75rem;
+                letter-spacing: 2px;
+            }
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            .va-grid {
+                grid-template-columns: 1fr;
+            }
+            .alert-bar {
+                font-size: 0.75rem;
+                padding: 10px 16px;
+            }
+            .ticker-item {
+                font-size: 0.9rem;
+                padding: 0 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- TOP ALERT BAR -->
+    <div class="alert-bar">
+        <span>Currently serving PCS families | Free VA consultation</span>
+        <a href="tel:8034132887">(803) 413-2887</a>
+    </div>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content fade-in">
+            <div class="hero-eyebrow">Permanent Change of Station · South Carolina</div>
+            <h1>YOUR ORDERS BROUGHT YOU HERE.<br>WE'LL TAKE IT FROM THERE.</h1>
+            <p class="hero-subtitle">Stress-free home buying for military families PCSing to South Carolina. VA loan expertise. Local knowledge. 500+ families served. Zero out of pocket.</p>
+            <div class="hero-cta">
+                <a href="#contact" class="btn btn-gold">Get Your Free PCS Guide</a>
+                <a href="tel:8034132887" class="btn btn-outline">Call (803) 413-2887</a>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <span>Scroll</span>
+        </div>
+    </section>
+
+    <!-- STATS TICKER -->
+    <div class="ticker-wrapper">
+        <div class="ticker">
+            <div class="ticker-content">
+                <span class="ticker-item">FORT JACKSON</span>
+                <span class="ticker-dot"></span>
+                <span class="ticker-item">SHAW AFB</span>
+                <span class="ticker-dot"></span>
+                <span class="ticker-item">MCAS BEAUFORT</span>
+                <span class="ticker-dot"></span>
+                <span class="ticker-item">MCENTIRE JNGB</span>
+                <span class="ticker-dot"></span>
+                <span class="ticker-item">JB CHARLESTON</span>
+                <span class="ticker-dot"></span>
+                <span class="ticker-item">VA LOAN SPECIALIST</span>
+                <span class="ticker-dot"></span>
+                <span class="ticker-item">20 YEARS EXPERIENCE</span>
+                <span class="ticker-dot"></span>
+                <span class="ticker-item">500+ MILITARY FAMILIES SERVED</span>
+                <span class="ticker-dot"></span>
+            </div>
+            <div class="ticker-content">
+                <span class="ticker-item">FORT JACKSON</span>
+                <span class="ticker-dot"></span>
+                <span class="ticker-item">SHAW AFB</span>
+                <span class="ticker-dot"></span>
+                <span class="ticker-item">MCAS BEAUFORT</span>
+                <span class="ticker-dot"></span>
+                <span class="ticker-item">MCENTIRE JNGB</span>
+                <span class="ticker-dot"></span>
+                <span class="ticker-item">JB CHARLESTON</span>
+                <span class="ticker-dot"></span>
+                <span class="ticker-item">VA LOAN SPECIALIST</span>
+                <span class="ticker-dot"></span>
+                <span class="ticker-item">20 YEARS EXPERIENCE</span>
+                <span class="ticker-dot"></span>
+                <span class="ticker-item">500+ MILITARY FAMILIES SERVED</span>
+                <span class="ticker-dot"></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- TRUST STATS -->
+    <section class="trust-stats">
+        <div class="stats-grid">
+            <div class="stat-item fade-in">
+                <div class="stat-number">500+</div>
+                <div class="stat-label">Military Families Served</div>
+            </div>
+            <div class="stat-item fade-in">
+                <div class="stat-number">20</div>
+                <div class="stat-label">Years Experience</div>
+            </div>
+            <div class="stat-item fade-in">
+                <div class="stat-number">$0</div>
+                <div class="stat-label">Out of Pocket (VA Loan)</div>
+            </div>
+            <div class="stat-item fade-in">
+                <div class="stat-number">5</div>
+                <div class="stat-label">SC Bases Covered</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WE KNOW PCS SECTION -->
+    <section class="pcs-section">
+        <div class="pcs-grid">
+            <div class="pcs-image fade-in">
+                <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=800&q=80" alt="South Carolina neighborhood">
+            </div>
+            <div class="pcs-content fade-in">
+                <h2>PCS IS STRESSFUL ENOUGH. YOUR HOME SEARCH SHOULDN'T BE.</h2>
+                <p>You've got orders. A report date. A family to move. Maybe you're buying sight-unseen from across the country — or across the world. The last thing you need is uncertainty about the biggest purchase of your life.</p>
+                <p>We get it. We've helped hundreds of military families navigate tight PCS timelines, remote purchases, and VA loan complexity. We know what BAH looks like at every base in South Carolina. We know which neighborhoods have the best schools, shortest commutes, and strongest communities.</p>
+                <div class="pcs-quote">
+                    "We've helped 500+ military families find their home in South Carolina. We know exactly what you need — and when you need it."
+                </div>
+                <a href="#contact" class="btn btn-gold">Start Your Home Search</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- BASES COVERAGE -->
+    <section class="bases-section">
+        <div class="section-header fade-in">
+            <h2>EVERY BASE. EVERY MISSION. ONE EXPERT.</h2>
+            <p>No matter where the military sends you in South Carolina, we know the neighborhoods, schools, and communities that fit your family.</p>
+        </div>
+        <div class="bases-grid">
+            <div class="base-card fade-in">
+                <div class="base-card-content">
+                    <div class="base-icon">🏛️</div>
+                    <h3>Fort Jackson</h3>
+                    <div class="base-location">Columbia, SC · Midlands</div>
+                    <p class="base-neighborhoods"><strong>Top neighborhoods:</strong> Shandon, Forest Acres, Blythewood, Chapin, Lake Murray</p>
+                </div>
+            </div>
+            <div class="base-card fade-in">
+                <div class="base-card-content">
+                    <div class="base-icon">✈️</div>
+                    <h3>Shaw AFB</h3>
+                    <div class="base-location">Sumter, SC · 45 min from Columbia</div>
+                    <p class="base-neighborhoods"><strong>Top neighborhoods:</strong> Sumter, Camden, Manning, Columbia commute options</p>
+                </div>
+            </div>
+            <div class="base-card fade-in">
+                <div class="base-card-content">
+                    <div class="base-icon">⚓</div>
+                    <h3>MCAS Beaufort</h3>
+                    <div class="base-location">Beaufort, SC · Lowcountry</div>
+                    <p class="base-neighborhoods"><strong>Top neighborhoods:</strong> Beaufort, Bluffton, Hilton Head, Port Royal</p>
+                </div>
+            </div>
+            <div class="base-card fade-in">
+                <div class="base-card-content">
+                    <div class="base-icon">🛩️</div>
+                    <h3>McEntire JNGB</h3>
+                    <div class="base-location">Eastover, SC · 20 min from Columbia</div>
+                    <p class="base-neighborhoods"><strong>Top neighborhoods:</strong> Lexington, Chapin, Irmo, West Columbia</p>
+                </div>
+            </div>
+            <div class="base-card fade-in">
+                <div class="base-card-content">
+                    <div class="base-icon">🚢</div>
+                    <h3>Joint Base Charleston</h3>
+                    <div class="base-location">N. Charleston, SC · Coast</div>
+                    <p class="base-neighborhoods"><strong>Top neighborhoods:</strong> Mount Pleasant, Summerville, Goose Creek, Daniel Island</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- VA LOAN SECTION -->
+    <section class="va-section">
+        <div class="section-header fade-in">
+            <h2>VA LOAN. ZERO DOWN. FULL POWER.</h2>
+            <p>Your service earned you the most powerful mortgage benefit available. Let us help you use it.</p>
+        </div>
+        <div class="va-grid">
+            <div class="va-card fade-in">
+                <div class="va-icon">💰</div>
+                <h3>No Down Payment</h3>
+                <p>Buy your home with $0 down. Keep your savings for the move, furniture, or emergencies.</p>
+            </div>
+            <div class="va-card fade-in">
+                <div class="va-icon">🚫</div>
+                <h3>No PMI — Ever</h3>
+                <p>Save $200-$400/month vs. conventional loans. That's thousands over the life of your loan.</p>
+            </div>
+            <div class="va-card fade-in">
+                <div class="va-icon">📉</div>
+                <h3>Competitive Rates</h3>
+                <p>VA rates consistently beat conventional and FHA. Lower payments, more buying power.</p>
+            </div>
+            <div class="va-card fade-in">
+                <div class="va-icon">🤝</div>
+                <h3>Seller Concessions</h3>
+                <p>Sellers can cover up to 4% of closing costs. We negotiate hard for military buyers.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- LEAD CAPTURE FORM -->
+    <section class="form-section" id="contact">
+        <div class="form-container fade-in">
+            <div class="form-header">
+                <h2>START YOUR PCS HOME SEARCH</h2>
+                <p>Tell us where you're coming from. We'll handle the rest.</p>
+            </div>
+            <form id="pcsForm">
+                <div class="form-group">
+                    <label for="fullName">Full Name *</label>
+                    <input type="text" id="fullName" name="fullName" required placeholder="Your full name">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="email">Email *</label>
+                        <input type="email" id="email" name="email" required placeholder="your@email.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone *</label>
+                        <input type="tel" id="phone" name="phone" required placeholder="(xxx) xxx-xxxx">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="currentBase">Current Base / Location</label>
+                    <input type="text" id="currentBase" name="currentBase" placeholder="Where are you PCSing from?">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="arrivalDate">Expected PCS Date</label>
+                        <input type="text" id="arrivalDate" name="arrivalDate" placeholder="Month / Year">
+                    </div>
+                    <div class="form-group">
+                        <label for="budget">Home Budget</label>
+                        <select id="budget" name="budget">
+                            <option value="">Select range...</option>
+                            <option value="under-200k">Under $200,000</option>
+                            <option value="200k-300k">$200,000 - $300,000</option>
+                            <option value="300k-400k">$300,000 - $400,000</option>
+                            <option value="400k-500k">$400,000 - $500,000</option>
+                            <option value="500k-plus">$500,000+</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="notes">Anything else we should know?</label>
+                    <textarea id="notes" name="notes" rows="3" placeholder="Family size, must-haves, questions..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-gold btn-submit">Get My Free PCS Consultation</button>
+                <p class="form-note">No pressure. No spam. Just a local expert who's done this 500+ times.</p>
+            </form>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="testimonials-section">
+        <div class="section-header fade-in">
+            <h2>TRUSTED BY MILITARY FAMILIES</h2>
+            <p>Don't just take our word for it — hear from the families we've helped.</p>
+        </div>
+        <div class="testimonials-grid">
+            <div class="testimonial-card fade-in">
+                <div class="testimonial-stars">★★★★★</div>
+                <p class="testimonial-text">"We PCS'd from Fort Bragg to Fort Jackson with 3 weeks notice. Patrick found us our dream home in Chapin before we even arrived. Closed using VA loan with zero out of pocket. He made the impossible feel easy."</p>
+                <div class="testimonial-author">SGT Michael R. & Family</div>
+                <div class="testimonial-detail">Fort Jackson · VA Loan · Chapin, SC</div>
+            </div>
+            <div class="testimonial-card fade-in">
+                <div class="testimonial-stars">★★★★★</div>
+                <p class="testimonial-text">"Third PCS, first time buying. Patrick walked us through the entire VA loan process, negotiated $8K in seller concessions, and found us a home 10 minutes from Shaw. Couldn't have asked for a better experience."</p>
+                <div class="testimonial-author">TSgt Jennifer & David M.</div>
+                <div class="testimonial-detail">Shaw AFB · VA Loan · Sumter, SC</div>
+            </div>
+            <div class="testimonial-card fade-in">
+                <div class="testimonial-stars">★★★★★</div>
+                <p class="testimonial-text">"Bought our home while I was still deployed overseas. Patrick did FaceTime tours, handled everything with my wife, and we closed 2 days before I got stateside. This is how military real estate should work."</p>
+                <div class="testimonial-author">SSG Carlos & Maria T.</div>
+                <div class="testimonial-detail">McEntire JNGB · VA Loan · Lexington, SC</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PATRICK INTRO -->
+    <section class="about-section">
+        <div class="about-grid">
+            <div class="about-content fade-in">
+                <h2>YOUR AGENT.<br><span>YOUR ADVOCATE.</span><br>YOUR NEIGHBOR.</h2>
+                <p>I'm Patrick Godwin — a REALTOR® in Chapin, South Carolina with over 20 years of experience helping families find their home in the Midlands and beyond.</p>
+                <p>I've made it my mission to serve military families. I understand PCS timelines, VA loan requirements, and the unique challenges of buying a home when you're serving your country. I've helped over 500 military families navigate this process — from sight-unseen purchases to tight deadline closings.</p>
+                <p>When you work with me, you get a local expert who picks up the phone, answers your questions, and fights for your best interests. Your mission is my mission.</p>
+                <a href="#contact" class="btn btn-gold" style="margin-top: 20px;">Work With Patrick</a>
+            </div>
+            <div class="about-image fade-in">
+                <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=600&q=80" alt="Professional headshot placeholder">
+            </div>
+        </div>
+    </section>
+
+    <!-- FINAL CTA -->
+    <section class="final-cta">
+        <div class="container fade-in">
+            <h2>READY TO FIND YOUR SOUTH CAROLINA HOME?</h2>
+            <p style="color: var(--white-60); font-size: 1.15rem; max-width: 600px; margin: 0 auto;">Your PCS journey starts with one conversation. Let's talk about your timeline, your needs, and how we can make this move stress-free.</p>
+            <div class="final-cta-phone">
+                <a href="tel:8034132887">(803) 413-2887</a>
+            </div>
+            <div class="final-cta-buttons">
+                <a href="#contact" class="btn btn-gold">Get Your Free Consultation</a>
+                <a href="mailto:patrickgodwin5@gmail.com" class="btn btn-outline">Email Patrick</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-brand">PATRICK GODWIN</div>
+        <div class="footer-links">
+            <a href="https://BuyingSC.com" target="_blank">BuyingSC.com</a>
+            <a href="tel:8034132887">(803) 413-2887</a>
+            <a href="mailto:patrickgodwin5@gmail.com">patrickgodwin5@gmail.com</a>
+        </div>
+        <p class="footer-disclaimer">
+            Patrick Godwin, REALTOR® | Real Broker, LLC | BuyingSC.com<br>
+            © 2026 Patrick Godwin. All rights reserved. Not affiliated with the Department of Defense or any military branch.
+        </p>
+    </footer>
+
+    <script>
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Fade-in on scroll using IntersectionObserver
+        const fadeElements = document.querySelectorAll('.fade-in');
+        
+        const fadeObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    fadeObserver.unobserve(entry.target);
+                }
+            });
+        }, {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        });
+
+        fadeElements.forEach(el => fadeObserver.observe(el));
+
+        // Form submission handler
+        document.getElementById('pcsForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const formData = new FormData(this);
+            const data = Object.fromEntries(formData);
+            
+            // Replace with actual form handler
+            this.innerHTML = `
+                <div style="text-align: center; padding: 40px 20px;">
+                    <div style="font-size: 3rem; margin-bottom: 20px;">🎖️</div>
+                    <h3 style="font-family: 'Bebas Neue', sans-serif; font-size: 2rem; letter-spacing: 2px; margin-bottom: 16px;">WELCOME TO SOUTH CAROLINA</h3>
+                    <p style="color: var(--white-80); margin-bottom: 12px;">I've received your information and will personally reach out within 24 hours.</p>
+                    <p style="color: var(--white-60); margin-bottom: 24px;">Your free PCS guide is on its way to <strong style="color: var(--gold);">${data.email}</strong></p>
+                    <p style="color: var(--white-60);">Can't wait? Call me directly:</p>
+                    <a href="tel:8034132887" style="display: inline-block; margin-top: 12px; font-family: 'Bebas Neue', sans-serif; font-size: 1.8rem; color: var(--gold); text-decoration: none; letter-spacing: 2px;">(803) 413-2887</a>
+                </div>
+            `;
+            
+            console.log('Lead captured:', data);
+        });
+    </script>
+
+</body>
+</html>

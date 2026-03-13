@@ -1,0 +1,1580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PATRICK GODWIN | The Standard for South Carolina Real Estate</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* ============================================
+           RESET & BASE
+        ============================================ */
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --black: #0a0a0a;
+            --accent: #0a0a0a;
+            --accent-hover: #333333;
+            --white: #ffffff;
+            --off-white: #f8f7f5;
+            --light-gray: #eeece9;
+            --gray: #888888;
+            --dark-gray: #f5f4f1;
+            /* Legacy gold vars remapped to black for drop-in compatibility */
+            --gold: #0a0a0a;
+            --gold-light: #444444;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--white);
+            color: var(--black);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-weight: 400;
+            letter-spacing: 0.05em;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: all 0.3s ease;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        /* ============================================
+           NAVIGATION
+        ============================================ */
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 25px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.4s ease;
+            background: transparent;
+        }
+
+        .nav.scrolled {
+            background: var(--white);
+            padding: 15px 50px;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.08);
+        }
+
+        .nav.scrolled .nav-logo {
+            color: var(--black);
+        }
+
+        .nav.scrolled .nav-links a {
+            color: var(--black);
+        }
+
+        .nav.scrolled .nav-mobile-toggle span {
+            background: var(--black);
+        }
+
+        .nav-logo {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 28px;
+            letter-spacing: 0.15em;
+            color: var(--white);
+            font-weight: 400;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .nav-links a {
+            font-size: 13px;
+            font-weight: 500;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--white);
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--black);
+            transition: width 0.3s ease;
+        }
+
+        .nav.scrolled .nav-links a::after {
+            background: var(--black);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-cta {
+            background: var(--white);
+            color: var(--black);
+            padding: 14px 28px;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            border: 2px solid var(--white);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .nav.scrolled .nav-cta {
+            background: var(--black);
+            color: var(--white);
+            border-color: var(--black);
+        }
+
+        .nav-cta:hover {
+            background: transparent;
+            color: var(--white);
+            transform: translateY(-2px);
+        }
+
+        .nav.scrolled .nav-cta:hover {
+            background: transparent;
+            color: var(--black);
+        }
+
+        .nav-mobile-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 6px;
+            cursor: pointer;
+        }
+
+        .nav-mobile-toggle span {
+            width: 30px;
+            height: 2px;
+            background: var(--white);
+            transition: all 0.3s ease;
+        }
+
+        /* ============================================
+           HERO SECTION
+        ============================================ */
+        .hero {
+            height: 100vh;
+            min-height: 700px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: -20%;
+            left: 0;
+            right: 0;
+            bottom: -20%;
+            background-image: url('https://images.unsplash.com/photo-1570129477492-45c003edd2be?w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            will-change: transform;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(180deg, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.7) 50%, rgba(0,0,0,0.8) 100%);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            max-width: 1000px;
+            padding: 0 20px;
+        }
+
+        .hero-eyebrow {
+            color: rgba(255,255,255,0.85);
+            font-size: 14px;
+            font-weight: 500;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            margin-bottom: 30px;
+        }
+
+        .hero-title {
+            font-size: clamp(60px, 12vw, 140px);
+            line-height: 0.95;
+            color: var(--white);
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .hero-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 200px;
+            height: 3px;
+            background: var(--white);
+            animation: underlineGrow 2s ease-out forwards;
+        }
+
+        @keyframes underlineGrow {
+            from { width: 0; }
+            to { width: 200px; }
+        }
+
+        .hero-subtitle {
+            font-size: 20px;
+            font-weight: 300;
+            color: rgba(255,255,255,0.8);
+            margin-top: 40px;
+            margin-bottom: 50px;
+            letter-spacing: 0.05em;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: var(--white);
+            color: var(--black);
+            padding: 18px 45px;
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            border: 2px solid var(--white);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            background: transparent;
+            color: var(--white);
+            border-color: var(--white);
+            transform: translateY(-3px);
+        }
+
+        /* On white sections, primary button is black */
+        .stats-section .btn-primary,
+        .listings-section .btn-primary,
+        .statement-section .btn-primary,
+        .communities-section .btn-primary,
+        .testimonials-section .btn-primary {
+            background: var(--black);
+            color: var(--white);
+            border-color: var(--black);
+        }
+
+        .stats-section .btn-primary:hover,
+        .listings-section .btn-primary:hover,
+        .statement-section .btn-primary:hover,
+        .communities-section .btn-primary:hover,
+        .testimonials-section .btn-primary:hover {
+            background: transparent;
+            color: var(--black);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--white);
+            padding: 18px 45px;
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            border: 2px solid rgba(255,255,255,0.6);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-secondary:hover {
+            background: var(--white);
+            color: var(--black);
+            transform: translateY(-3px);
+        }
+
+        /* ============================================
+           MARQUEE / TICKER
+        ============================================ */
+        .marquee-section {
+            background: var(--black);
+            padding: 22px 0;
+            overflow: hidden;
+        }
+
+        .marquee-track {
+            display: flex;
+            animation: marquee 30s linear infinite;
+        }
+
+        .marquee-content {
+            display: flex;
+            align-items: center;
+            white-space: nowrap;
+            padding-right: 50px;
+        }
+
+        .marquee-content span {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 16px;
+            color: var(--white);
+            letter-spacing: 0.25em;
+            padding: 0 25px;
+        }
+
+        .marquee-content span::after {
+            content: '·';
+            margin-left: 25px;
+            color: rgba(255,255,255,0.4);
+        }
+
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* ============================================
+           STATS SECTION
+        ============================================ */
+        .stats-section {
+            background: var(--off-white);
+            padding: 100px 0;
+            border-bottom: 1px solid var(--light-gray);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+            text-align: center;
+        }
+
+        .stat-item {
+            padding: 40px 20px;
+            border-right: 1px solid var(--light-gray);
+        }
+
+        .stat-item:last-child {
+            border-right: none;
+        }
+
+        .stat-number {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(60px, 8vw, 100px);
+            color: var(--black);
+            line-height: 1;
+            margin-bottom: 15px;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--gray);
+        }
+
+        /* ============================================
+           FEATURED LISTINGS
+        ============================================ */
+        .listings-section {
+            background: var(--white);
+            padding: 100px 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-eyebrow {
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--gray);
+            margin-bottom: 15px;
+        }
+
+        .section-title {
+            font-size: clamp(40px, 6vw, 60px);
+            color: var(--black);
+            letter-spacing: 0.1em;
+        }
+
+        .section-divider {
+            width: 50px;
+            height: 2px;
+            background: var(--black);
+            margin: 20px auto 0;
+        }
+
+        .listings-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .listing-card {
+            background: var(--white);
+            border: 1px solid var(--light-gray);
+            overflow: hidden;
+            transition: all 0.4s ease;
+            cursor: pointer;
+        }
+
+        .listing-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--black);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.12);
+        }
+
+        .listing-image {
+            position: relative;
+            height: 280px;
+            overflow: hidden;
+        }
+
+        .listing-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .listing-card:hover .listing-image img {
+            transform: scale(1.08);
+        }
+
+        .listing-price {
+            position: absolute;
+            bottom: 15px;
+            left: 15px;
+            background: var(--white);
+            color: var(--black);
+            padding: 10px 20px;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 24px;
+            letter-spacing: 0.05em;
+        }
+
+        .listing-details {
+            padding: 25px;
+        }
+
+        .listing-address {
+            font-size: 17px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--black);
+        }
+
+        .listing-specs {
+            display: flex;
+            gap: 20px;
+            font-size: 13px;
+            color: var(--gray);
+            letter-spacing: 0.03em;
+        }
+
+        .listing-specs span {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        /* ============================================
+           STATEMENT SECTION
+        ============================================ */
+        .statement-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            min-height: 100vh;
+        }
+
+        .statement-image {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .statement-image-bg {
+            position: absolute;
+            top: -20%;
+            left: 0;
+            right: 0;
+            bottom: -20%;
+            background-image: url('https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=960&q=80');
+            background-size: cover;
+            background-position: center;
+            will-change: transform;
+        }
+
+        .statement-content {
+            background: var(--white);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 80px;
+        }
+
+        .statement-eyebrow {
+            color: var(--gray);
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            margin-bottom: 30px;
+        }
+
+        .statement-headline {
+            font-size: clamp(36px, 5vw, 56px);
+            line-height: 1.1;
+            color: var(--black);
+            margin-bottom: 30px;
+        }
+
+        .statement-body {
+            font-size: 16px;
+            line-height: 1.9;
+            color: rgba(0,0,0,0.65);
+            margin-bottom: 40px;
+            max-width: 500px;
+        }
+
+        .btn-gold-outline {
+            display: inline-block;
+            padding: 16px 40px;
+            border: 2px solid var(--black);
+            color: var(--black);
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+        }
+
+        .btn-gold-outline:hover {
+            background: var(--black);
+            color: var(--white);
+        }
+
+        /* ============================================
+           MILITARY/VA SECTION
+        ============================================ */
+        .military-section {
+            background: var(--off-white);
+            padding: 120px 0;
+            position: relative;
+            overflow: hidden;
+            border-top: 1px solid var(--light-gray);
+            border-bottom: 1px solid var(--light-gray);
+        }
+
+        .military-section::before {
+            content: '★ ★ ★ ★ ★';
+            position: absolute;
+            top: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 28px;
+            color: var(--black);
+            letter-spacing: 20px;
+            opacity: 0.08;
+        }
+
+        .military-content {
+            text-align: center;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .military-headline {
+            font-size: clamp(40px, 6vw, 70px);
+            color: var(--black);
+            margin-bottom: 40px;
+            line-height: 1.1;
+        }
+
+        .military-body {
+            font-size: 18px;
+            line-height: 1.9;
+            color: rgba(0,0,0,0.65);
+            margin-bottom: 50px;
+        }
+
+        .military-stats {
+            display: flex;
+            justify-content: center;
+            gap: 60px;
+            margin-bottom: 50px;
+            flex-wrap: wrap;
+        }
+
+        .military-stat {
+            text-align: center;
+        }
+
+        .military-stat-number {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 50px;
+            color: var(--black);
+        }
+
+        .military-stat-label {
+            font-size: 12px;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--gray);
+        }
+
+        /* ============================================
+           COMMUNITIES SECTION
+        ============================================ */
+        .communities-section {
+            background: var(--white);
+            padding: 100px 0;
+        }
+
+        .communities-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+
+        .community-card {
+            position: relative;
+            height: 300px;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .community-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+            filter: grayscale(20%);
+        }
+
+        .community-card:hover img {
+            transform: scale(1.08);
+            filter: grayscale(0%);
+        }
+
+        .community-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.45);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            transition: all 0.4s ease;
+        }
+
+        .community-card:hover .community-overlay {
+            background: rgba(0,0,0,0.65);
+        }
+
+        .community-name {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 32px;
+            color: var(--white);
+            letter-spacing: 0.15em;
+            transition: all 0.3s ease;
+        }
+
+        .community-cta {
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.8);
+            opacity: 0;
+            transform: translateY(15px);
+            transition: all 0.4s ease;
+            margin-top: 10px;
+            border-bottom: 1px solid rgba(255,255,255,0.5);
+            padding-bottom: 3px;
+        }
+
+        .community-card:hover .community-cta {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ============================================
+           TESTIMONIALS / SOCIAL PROOF
+        ============================================ */
+        .testimonials-section {
+            background: var(--off-white);
+            padding: 100px 0;
+            border-top: 1px solid var(--light-gray);
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .testimonial-card {
+            background: var(--white);
+            padding: 40px;
+            border: 1px solid var(--light-gray);
+            transition: all 0.3s ease;
+        }
+
+        .testimonial-card:hover {
+            border-color: var(--black);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+        }
+
+        .testimonial-stars {
+            color: var(--black);
+            font-size: 16px;
+            margin-bottom: 25px;
+            letter-spacing: 4px;
+            opacity: 0.7;
+        }
+
+        .testimonial-text {
+            font-size: 15px;
+            line-height: 1.9;
+            color: rgba(0,0,0,0.65);
+            margin-bottom: 30px;
+            font-style: italic;
+        }
+
+        .testimonial-author {
+            font-weight: 600;
+            color: var(--black);
+            font-size: 15px;
+        }
+
+        .testimonial-role {
+            font-size: 12px;
+            color: var(--gray);
+            margin-top: 5px;
+            letter-spacing: 0.05em;
+        }
+
+        /* ============================================
+           PARALLAX QUOTE BANNER
+        ============================================ */
+        .parallax-banner {
+            position: relative;
+            overflow: hidden;
+            padding: 160px 0;
+            text-align: center;
+        }
+
+        .parallax-banner-bg {
+            position: absolute;
+            top: -20%;
+            left: 0;
+            right: 0;
+            bottom: -20%;
+            background-image: url('https://images.unsplash.com/photo-1600607687644-c7f34b5063c7?w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            will-change: transform;
+        }
+
+        .parallax-banner::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: rgba(0,0,0,0.58);
+            z-index: 1;
+        }
+
+        .parallax-banner-content {
+            position: relative;
+            z-index: 3;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        .parallax-quote {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(36px, 6vw, 72px);
+            color: var(--white);
+            line-height: 1.1;
+            letter-spacing: 0.05em;
+            margin-bottom: 30px;
+        }
+
+        .parallax-quote-sub {
+            font-size: 16px;
+            font-weight: 400;
+            color: rgba(255,255,255,0.75);
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            margin-bottom: 40px;
+        }
+
+        .parallax-cta-link {
+            display: inline-block;
+            padding: 16px 45px;
+            border: 2px solid rgba(255,255,255,0.7);
+            color: var(--white);
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+        }
+
+        .parallax-cta-link:hover {
+            background: var(--white);
+            color: var(--black);
+            border-color: var(--white);
+        }
+
+        /* ============================================
+           FINAL CTA SECTION
+        ============================================ */
+        .final-cta-section {
+            background: var(--black);
+            padding: 150px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .final-cta-headline {
+            font-size: clamp(40px, 7vw, 80px);
+            color: var(--white);
+            margin-bottom: 50px;
+            line-height: 1.1;
+        }
+
+        .final-cta-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        /* ============================================
+           FOOTER
+        ============================================ */
+        .footer {
+            background: var(--black);
+            padding: 80px 0 40px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 60px;
+            margin-bottom: 60px;
+        }
+
+        .footer-brand {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 32px;
+            letter-spacing: 0.1em;
+            color: var(--white);
+            margin-bottom: 20px;
+        }
+
+        .footer-tagline {
+            font-size: 14px;
+            color: rgba(255,255,255,0.5);
+            line-height: 1.7;
+        }
+
+        .footer-heading {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 16px;
+            color: rgba(255,255,255,0.4);
+            letter-spacing: 0.2em;
+            margin-bottom: 25px;
+        }
+
+        .footer-links a {
+            display: block;
+            font-size: 14px;
+            color: rgba(255,255,255,0.6);
+            margin-bottom: 12px;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--white);
+        }
+
+        .footer-contact p {
+            font-size: 14px;
+            color: rgba(255,255,255,0.6);
+            margin-bottom: 10px;
+        }
+
+        .footer-contact a {
+            color: rgba(255,255,255,0.8);
+            transition: color 0.3s ease;
+        }
+
+        .footer-contact a:hover {
+            color: var(--white);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.08);
+            padding-top: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .footer-copyright {
+            font-size: 13px;
+            color: rgba(255,255,255,0.35);
+        }
+
+        .footer-disclaimer {
+            font-size: 12px;
+            color: rgba(255,255,255,0.25);
+        }
+
+        /* ============================================
+           RESPONSIVE DESIGN
+        ============================================ */
+        @media (max-width: 1200px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .listings-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .nav-links {
+                display: none;
+            }
+
+            .nav-mobile-toggle {
+                display: flex;
+            }
+
+            .statement-section {
+                grid-template-columns: 1fr;
+            }
+
+            .statement-image {
+                height: 50vh;
+            }
+
+            .communities-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav {
+                padding: 20px;
+            }
+
+            .nav-logo {
+                font-size: 22px;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .btn-primary, .btn-secondary {
+                width: 100%;
+                max-width: 300px;
+                text-align: center;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .stat-item {
+                padding: 30px 20px;
+                border-right: none;
+                border-bottom: 1px solid var(--light-gray);
+            }
+
+            .listings-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .statement-content {
+                padding: 50px 30px;
+            }
+
+            .military-stats {
+                gap: 30px;
+            }
+
+            .communities-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .final-cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 20px;
+            }
+
+            .hero-eyebrow {
+                font-size: 11px;
+                letter-spacing: 0.15em;
+            }
+
+            .section-title {
+                font-size: 36px;
+            }
+
+            .listing-image {
+                height: 220px;
+            }
+
+            .community-card {
+                height: 200px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============================================
+         NAVIGATION
+    ============================================ -->
+    <nav class="nav" id="navbar">
+        <a href="#" class="nav-logo">PATRICK GODWIN</a>
+        <div class="nav-links">
+            <a href="#listings">Buy</a>
+            <a href="#statement">Sell</a>
+            <a href="#communities">Communities</a>
+            <a href="#military">Military/VA</a>
+            <a href="#contact">Contact</a>
+            <a href="#contact" class="nav-cta">Start Here</a>
+        </div>
+        <div class="nav-mobile-toggle" onclick="toggleMobileNav()">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+
+    <!-- ============================================
+         HERO SECTION
+    ============================================ -->
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <p class="hero-eyebrow">South Carolina's #1 Military & VA Specialist</p>
+            <h1 class="hero-title">THE NAME YOU TRUST.</h1>
+            <p class="hero-subtitle">20 years. 500+ families. One agent who delivers.</p>
+            <div class="hero-buttons">
+                <a href="#listings" class="btn-primary">Search Homes</a>
+                <a href="#statement" class="btn-secondary">Sell My Home</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         MARQUEE / TICKER
+    ============================================ -->
+    <section class="marquee-section">
+        <div class="marquee-track">
+            <div class="marquee-content">
+                <span>20 YEARS EXPERIENCE</span>
+                <span>500+ FAMILIES SERVED</span>
+                <span>$150M+ IN SALES</span>
+                <span>#1 VA SPECIALIST IN THE MIDLANDS</span>
+                <span>CHAPIN</span>
+                <span>LEXINGTON</span>
+                <span>LAKE MURRAY</span>
+                <span>COLUMBIA</span>
+            </div>
+            <div class="marquee-content">
+                <span>20 YEARS EXPERIENCE</span>
+                <span>500+ FAMILIES SERVED</span>
+                <span>$150M+ IN SALES</span>
+                <span>#1 VA SPECIALIST IN THE MIDLANDS</span>
+                <span>CHAPIN</span>
+                <span>LEXINGTON</span>
+                <span>LAKE MURRAY</span>
+                <span>COLUMBIA</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         STATS SECTION
+    ============================================ -->
+    <section class="stats-section">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-number">$150M+</div>
+                    <div class="stat-label">Total Sales Volume</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">500+</div>
+                    <div class="stat-label">Families Served</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">20</div>
+                    <div class="stat-label">Years of Expertise</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">98%</div>
+                    <div class="stat-label">Client Satisfaction</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         FEATURED LISTINGS
+    ============================================ -->
+    <section class="listings-section" id="listings">
+        <div class="container">
+            <div class="section-header">
+                <p class="section-eyebrow">South Carolina Real Estate</p>
+                <h2 class="section-title">CURRENT LISTINGS</h2>
+                <div class="section-divider"></div>
+            </div>
+            <div class="listings-grid">
+                <div class="listing-card">
+                    <div class="listing-image">
+                        <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=800&q=80" alt="Luxury Lake Murray Home">
+                        <div class="listing-price">$589,900</div>
+                    </div>
+                    <div class="listing-details">
+                        <div class="listing-address">142 Sunset Bay Drive, Chapin</div>
+                        <div class="listing-specs">
+                            <span>4 Beds</span>
+                            <span>3.5 Baths</span>
+                            <span>3,200 sqft</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="listing-card">
+                    <div class="listing-image">
+                        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&q=80" alt="Modern Columbia Estate">
+                        <div class="listing-price">$425,000</div>
+                    </div>
+                    <div class="listing-details">
+                        <div class="listing-address">3847 Mallard Creek Road, Lexington</div>
+                        <div class="listing-specs">
+                            <span>4 Beds</span>
+                            <span>2.5 Baths</span>
+                            <span>2,650 sqft</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="listing-card">
+                    <div class="listing-image">
+                        <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800&q=80" alt="Waterfront Property">
+                        <div class="listing-price">$375,000</div>
+                    </div>
+                    <div class="listing-details">
+                        <div class="listing-address">891 Carolina Forest Lane, Irmo</div>
+                        <div class="listing-specs">
+                            <span>3 Beds</span>
+                            <span>2 Baths</span>
+                            <span>2,100 sqft</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         STATEMENT SECTION
+    ============================================ -->
+    <section class="statement-section" id="statement">
+        <div class="statement-image">
+            <div class="statement-image-bg" data-parallax></div>
+        </div>
+        <div class="statement-content">
+            <p class="statement-eyebrow">Why Patrick Godwin</p>
+            <h2 class="statement-headline">MOST AGENTS SHOW YOU HOUSES.<br>I FIND YOU HOME.</h2>
+            <p class="statement-body">
+                After 20 years in South Carolina real estate, I've learned that finding the right home isn't about square footage or listing prices. It's about understanding your story, your family's needs, and your vision for the future. Whether you're a first-time buyer, a military family relocating, or ready to sell, I bring the expertise, market knowledge, and unwavering dedication that has made me the trusted name in Midlands real estate.
+            </p>
+            <a href="#" class="btn-gold-outline">My Story</a>
+        </div>
+    </section>
+
+    <!-- ============================================
+         MILITARY/VA SECTION
+    ============================================ -->
+    <section class="military-section" id="military">
+        <div class="container">
+            <div class="military-content">
+                <h2 class="military-headline">SERVING THOSE<br>WHO SERVED.</h2>
+                <p class="military-body">
+                    As the Midlands' leading VA loan specialist, I've helped hundreds of military families navigate the unique challenges of buying and selling homes. From Fort Jackson to Shaw AFB, I understand the demands of military life and the complexities of VA financing. Your service to our country deserves an agent who will serve you with the same dedication.
+                </p>
+                <div class="military-stats">
+                    <div class="military-stat">
+                        <div class="military-stat-number">200+</div>
+                        <div class="military-stat-label">VA Transactions</div>
+                    </div>
+                    <div class="military-stat">
+                        <div class="military-stat-number">100%</div>
+                        <div class="military-stat-label">VA Loan Approval Rate</div>
+                    </div>
+                    <div class="military-stat">
+                        <div class="military-stat-number">$0</div>
+                        <div class="military-stat-label">Down Payment Options</div>
+                    </div>
+                </div>
+                <a href="#" class="btn-primary">VA Home Buying Guide</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         COMMUNITIES SECTION
+    ============================================ -->
+    <section class="communities-section" id="communities">
+        <div class="container">
+            <div class="section-header">
+                <p class="section-eyebrow">The Midlands & Beyond</p>
+                <h2 class="section-title">YOUR COMMUNITY</h2>
+                <div class="section-divider"></div>
+            </div>
+            <div class="communities-grid">
+                <div class="community-card">
+                    <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&q=80" alt="Chapin">
+                    <div class="community-overlay">
+                        <span class="community-name">CHAPIN</span>
+                        <span class="community-cta">EXPLORE →</span>
+                    </div>
+                </div>
+                <div class="community-card">
+                    <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=600&q=80" alt="Lexington">
+                    <div class="community-overlay">
+                        <span class="community-name">LEXINGTON</span>
+                        <span class="community-cta">EXPLORE →</span>
+                    </div>
+                </div>
+                <div class="community-card">
+                    <img src="https://images.unsplash.com/photo-1499793983690-e29da59ef1c2?w=600&q=80" alt="Lake Murray">
+                    <div class="community-overlay">
+                        <span class="community-name">LAKE MURRAY</span>
+                        <span class="community-cta">EXPLORE →</span>
+                    </div>
+                </div>
+                <div class="community-card">
+                    <img src="https://images.unsplash.com/photo-1449824913935-59a10b8d2000?w=600&q=80" alt="Columbia">
+                    <div class="community-overlay">
+                        <span class="community-name">COLUMBIA</span>
+                        <span class="community-cta">EXPLORE →</span>
+                    </div>
+                </div>
+                <div class="community-card">
+                    <img src="https://images.unsplash.com/photo-1518780664697-55e3ad937233?w=600&q=80" alt="Irmo">
+                    <div class="community-overlay">
+                        <span class="community-name">IRMO</span>
+                        <span class="community-cta">EXPLORE →</span>
+                    </div>
+                </div>
+                <div class="community-card">
+                    <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=600&q=80" alt="West Columbia">
+                    <div class="community-overlay">
+                        <span class="community-name">WEST COLUMBIA</span>
+                        <span class="community-cta">EXPLORE →</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         TESTIMONIALS / SOCIAL PROOF
+    ============================================ -->
+    <section class="testimonials-section">
+        <div class="container">
+            <div class="section-header">
+                <p class="section-eyebrow">What Clients Say</p>
+                <h2 class="section-title">CLIENT STORIES</h2>
+                <div class="section-divider"></div>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">★★★★★</div>
+                    <p class="testimonial-text">
+                        "Patrick made our PCS move seamless. As a military family, we've worked with many agents, but none have understood our needs like Patrick. He found us the perfect home near Fort Jackson in just two weeks."
+                    </p>
+                    <div class="testimonial-author">SGT Michael & Sarah Thompson</div>
+                    <div class="testimonial-role">Fort Jackson, SC</div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">★★★★★</div>
+                    <p class="testimonial-text">
+                        "We interviewed five agents before choosing Patrick. His market knowledge of Lake Murray is unmatched. He got us $30,000 over asking price and closed in 21 days. Absolute professional."
+                    </p>
+                    <div class="testimonial-author">David & Jennifer Martinez</div>
+                    <div class="testimonial-role">Sold in Chapin</div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">★★★★★</div>
+                    <p class="testimonial-text">
+                        "First-time homebuyer here, and Patrick made what felt overwhelming completely manageable. He was patient, responsive, and genuinely cared about finding us the right fit. Can't recommend him enough!"
+                    </p>
+                    <div class="testimonial-author">Ashley Reynolds</div>
+                    <div class="testimonial-role">Bought in Lexington</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         PARALLAX QUOTE BANNER
+    ============================================ -->
+    <section class="parallax-banner">
+        <div class="parallax-banner-bg" data-parallax></div>
+        <div class="parallax-banner-content">
+            <h2 class="parallax-quote">YOUR HOME IS THE BIGGEST DECISION YOU'LL MAKE.<br>MAKE IT WITH SOMEONE YOU TRUST.</h2>
+            <p class="parallax-quote-sub">20 Years · 500+ Families · The Midlands' #1 VA Specialist</p>
+            <a href="#contact" class="parallax-cta-link">Let's Talk →</a>
+        </div>
+    </section>
+
+    <!-- ============================================
+         FINAL CTA SECTION
+    ============================================ -->
+    <section class="final-cta-section" id="contact">
+        <div class="container">
+            <h2 class="final-cta-headline">READY TO MAKE<br>YOUR MOVE?</h2>
+            <div class="final-cta-buttons">
+                <a href="tel:8034132887" class="btn-primary">Call (803) 413-2887</a>
+                <a href="mailto:patrickgodwin5@gmail.com" class="btn-secondary">Send a Message</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         FOOTER
+    ============================================ -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-col">
+                    <div class="footer-brand">PATRICK GODWIN</div>
+                    <p class="footer-tagline">The Standard for South Carolina Real Estate. 20 years of trusted expertise in the Midlands.</p>
+                </div>
+                <div class="footer-col">
+                    <h4 class="footer-heading">Quick Links</h4>
+                    <div class="footer-links">
+                        <a href="#listings">Search Homes</a>
+                        <a href="#statement">Sell Your Home</a>
+                        <a href="#communities">Communities</a>
+                        <a href="#military">VA/Military</a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4 class="footer-heading">Communities</h4>
+                    <div class="footer-links">
+                        <a href="#">Chapin</a>
+                        <a href="#">Lexington</a>
+                        <a href="#">Lake Murray</a>
+                        <a href="#">Columbia</a>
+                    </div>
+                </div>
+                <div class="footer-col footer-contact">
+                    <h4 class="footer-heading">Contact</h4>
+                    <p><a href="tel:8034132887">(803) 413-2887</a></p>
+                    <p><a href="mailto:patrickgodwin5@gmail.com">patrickgodwin5@gmail.com</a></p>
+                    <p><a href="https://buyingsc.com" target="_blank">BuyingSC.com</a></p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p class="footer-copyright">© 2026 Patrick Godwin. All Rights Reserved.</p>
+                <p class="footer-disclaimer">Patrick Godwin, REALTOR® | Real Broker, LLC</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ============================================
+         JAVASCRIPT
+    ============================================ -->
+    <script>
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+
+        // ============================================
+        // PARALLAX ENGINE — works on all devices incl. iOS
+        // ============================================
+        const parallaxElements = [];
+
+        function initParallax() {
+            // Hero bg
+            const heroBg = document.querySelector('.hero-bg');
+            if (heroBg) parallaxElements.push({ el: heroBg, speed: 0.4 });
+
+            // All [data-parallax] elements
+            document.querySelectorAll('[data-parallax]').forEach(el => {
+                parallaxElements.push({ el, speed: 0.35 });
+            });
+        }
+
+        function updateParallax() {
+            const scrollY = window.pageYOffset;
+
+            parallaxElements.forEach(({ el, speed }) => {
+                const parent = el.closest('.hero, .statement-image, .parallax-banner');
+                if (!parent) return;
+
+                const rect = parent.getBoundingClientRect();
+                const windowH = window.innerHeight;
+
+                // Only update when section is visible
+                if (rect.bottom < 0 || rect.top > windowH) return;
+
+                const offset = (rect.top + rect.height / 2 - windowH / 2) * speed;
+                el.style.transform = `translateY(${offset}px)`;
+            });
+        }
+
+        let ticking = false;
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+
+            if (!ticking) {
+                requestAnimationFrame(() => {
+                    updateParallax();
+                    ticking = false;
+                });
+                ticking = true;
+            }
+        }, { passive: true });
+
+        window.addEventListener('load', () => {
+            initParallax();
+            updateParallax();
+        });
+
+        // Mobile nav toggle (basic implementation)
+        function toggleMobileNav() {
+            const navLinks = document.querySelector('.nav-links');
+            navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
+            navLinks.style.position = 'fixed';
+            navLinks.style.top = '80px';
+            navLinks.style.left = '0';
+            navLinks.style.right = '0';
+            navLinks.style.background = 'var(--white)';
+            navLinks.style.color = 'var(--black)';
+            navLinks.querySelectorAll('a').forEach(a => { a.style.color = 'var(--black)'; });
+            navLinks.style.flexDirection = 'column';
+            navLinks.style.padding = '30px';
+            navLinks.style.gap = '25px';
+            navLinks.style.borderBottom = '1px solid var(--gold)';
+        }
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
