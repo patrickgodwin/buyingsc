@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PCS to South Carolina | Military & VA Home Buying | Patrick Godwin</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --black: #0a0a0a;
+            --white: #ffffff;
+            --off-white: #f8f7f5;
+            --light-gray: #eeece9;
+            --gray: #888888;
+        }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Inter', sans-serif; background: var(--white); color: var(--black); line-height: 1.6; }
+        h1, h2, h3, h4 { font-family: 'Bebas Neue', sans-serif; font-weight: 400; letter-spacing: 0.05em; }
+        a { text-decoration: none; color: inherit; transition: all 0.3s ease; }
+        .container { max-width: 1400px; margin: 0 auto; padding: 0 40px; }
+
+        /* Navigation */
+        .nav {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+            padding: 25px 50px; display: flex; justify-content: space-between; align-items: center;
+            transition: all 0.4s ease; background: transparent;
+        }
+        .nav.scrolled { background: var(--white); box-shadow: 0 2px 20px rgba(0,0,0,0.08); }
+        .nav.scrolled .nav-logo, .nav.scrolled .nav-links a { color: var(--black); }
+        .nav.scrolled .nav-mobile-toggle span { background: var(--black); }
+        .nav-logo { font-family: 'Bebas Neue', sans-serif; font-size: 28px; letter-spacing: 0.15em; color: var(--white); }
+        .nav-links { display: flex; align-items: center; gap: 40px; }
+        .nav-links a { font-size: 13px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--white); position: relative; }
+        .nav-links a::after { content: ''; position: absolute; bottom: -5px; left: 0; width: 0; height: 2px; background: currentColor; transition: width 0.3s ease; }
+        .nav-links a:hover::after { width: 100%; }
+        .nav-cta { background: var(--white); color: var(--black); padding: 14px 28px; font-size: 12px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; border: 2px solid var(--white); cursor: pointer; transition: all 0.3s ease; }
+        .nav.scrolled .nav-cta { background: var(--black); color: var(--white); border-color: var(--black); }
+        .nav-cta:hover { background: transparent; color: var(--white); }
+        .nav.scrolled .nav-cta:hover { background: transparent; color: var(--black); }
+        .nav-mobile-toggle { display: none; flex-direction: column; gap: 6px; cursor: pointer; }
+        .nav-mobile-toggle span { width: 30px; height: 2px; background: var(--white); transition: all 0.3s ease; }
+
+        /* Dropdown */
+        .nav-dropdown { position: relative; }
+        .nav-dropdown-content { display: none; position: absolute; top: 100%; left: 0; background: var(--white); min-width: 220px; box-shadow: 0 10px 40px rgba(0,0,0,0.1); border: 1px solid var(--light-gray); z-index: 1001; }
+        .nav-dropdown:hover .nav-dropdown-content { display: block; }
+        .nav-dropdown-content a { display: block; padding: 15px 20px; font-size: 13px; color: var(--black) !important; border-bottom: 1px solid var(--light-gray); }
+        .nav-dropdown-content a:last-child { border-bottom: none; }
+        .nav-dropdown-content a:hover { background: var(--off-white); }
+
+        /* Hero */
+        .hero {
+            min-height: 100vh; display: flex; align-items: center; justify-content: center; text-align: center;
+            position: relative; overflow: hidden;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1579912437766-7896df6d3cd3?w=1920&q=80') center/cover;
+        }
+        .hero-content { position: relative; z-index: 10; max-width: 1000px; padding: 0 20px; }
+        .hero-stars { font-size: 40px; letter-spacing: 20px; color: var(--white); margin-bottom: 30px; opacity: 0.8; }
+        .hero h1 { font-size: clamp(50px, 10vw, 120px); color: var(--white); line-height: 0.95; margin-bottom: 30px; }
+        .hero p { font-size: 20px; color: rgba(255,255,255,0.8); max-width: 700px; margin: 0 auto 40px; }
+        .hero-buttons { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; }
+        .btn-primary { display: inline-block; padding: 18px 45px; background: var(--white); color: var(--black); font-size: 14px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; border: 2px solid var(--white); cursor: pointer; transition: all 0.3s ease; }
+        .btn-primary:hover { background: transparent; color: var(--white); }
+        .btn-secondary { display: inline-block; padding: 18px 45px; background: transparent; color: var(--white); font-size: 14px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; border: 2px solid rgba(255,255,255,0.6); cursor: pointer; transition: all 0.3s ease; }
+        .btn-secondary:hover { background: var(--white); color: var(--black); }
+
+        /* Section Styles */
+        .section { padding: 100px 0; }
+        .section-alt { background: var(--off-white); }
+        .section-header { text-align: center; margin-bottom: 60px; }
+        .section-eyebrow { font-size: 12px; font-weight: 600; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gray); margin-bottom: 15px; }
+        .section-title { font-size: clamp(36px, 5vw, 56px); color: var(--black); }
+        .section-divider { width: 50px; height: 2px; background: var(--black); margin: 20px auto 0; }
+
+        /* VA Benefits */
+        .benefits-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+        .benefit-card { background: var(--white); padding: 40px; border: 1px solid var(--light-gray); text-align: center; transition: all 0.3s ease; }
+        .benefit-card:hover { border-color: var(--black); box-shadow: 0 10px 40px rgba(0,0,0,0.08); transform: translateY(-5px); }
+        .benefit-icon { font-size: 48px; margin-bottom: 20px; }
+        .benefit-card h3 { font-size: 24px; margin-bottom: 15px; }
+        .benefit-card p { font-size: 15px; color: var(--gray); line-height: 1.7; }
+
+        /* Why Columbia */
+        .features-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+        .features-image { height: 500px; background: url('https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=800&q=80') center/cover; }
+        .features-content h2 { font-size: 48px; margin-bottom: 30px; }
+        .features-content p { font-size: 16px; line-height: 1.9; color: rgba(0,0,0,0.65); margin-bottom: 30px; }
+        .features-list { list-style: none; }
+        .features-list li { padding: 15px 0; border-bottom: 1px solid var(--light-gray); font-size: 16px; display: flex; align-items: center; gap: 15px; }
+        .features-list li::before { content: '✓'; width: 24px; height: 24px; background: var(--black); color: var(--white); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; }
+
+        /* Timeline */
+        .timeline { max-width: 800px; margin: 0 auto; }
+        .timeline-item { display: flex; gap: 30px; margin-bottom: 40px; position: relative; }
+        .timeline-marker { width: 60px; height: 60px; background: var(--black); color: var(--white); font-family: 'Bebas Neue', sans-serif; font-size: 24px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+        .timeline-content h3 { font-size: 24px; margin-bottom: 10px; }
+        .timeline-content p { font-size: 15px; color: var(--gray); line-height: 1.7; }
+        .timeline-item::after { content: ''; position: absolute; left: 30px; top: 60px; bottom: -40px; width: 2px; background: var(--light-gray); }
+        .timeline-item:last-child::after { display: none; }
+
+        /* Neighborhoods */
+        .neighborhoods-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+        .neighborhood-card { position: relative; height: 250px; overflow: hidden; cursor: pointer; }
+        .neighborhood-card img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+        .neighborhood-card:hover img { transform: scale(1.1); }
+        .neighborhood-overlay { position: absolute; inset: 0; background: rgba(0,0,0,0.5); display: flex; flex-direction: column; align-items: center; justify-content: center; transition: background 0.3s ease; }
+        .neighborhood-card:hover .neighborhood-overlay { background: rgba(0,0,0,0.7); }
+        .neighborhood-card h3 { color: var(--white); font-size: 24px; letter-spacing: 0.1em; }
+        .neighborhood-card span { color: rgba(255,255,255,0.7); font-size: 13px; margin-top: 5px; }
+
+        /* BAH Table */
+        .bah-table { width: 100%; max-width: 800px; margin: 0 auto; border-collapse: collapse; background: var(--white); }
+        .bah-table th, .bah-table td { padding: 20px; text-align: left; border-bottom: 1px solid var(--light-gray); }
+        .bah-table th { font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gray); background: var(--off-white); }
+        .bah-table td { font-size: 15px; }
+        .bah-note { text-align: center; margin-top: 20px; font-size: 13px; color: var(--gray); }
+
+        /* Expert Section */
+        .expert-section { display: grid; grid-template-columns: 400px 1fr; gap: 80px; align-items: center; }
+        .expert-image { height: 500px; background: var(--light-gray); display: flex; align-items: center; justify-content: center; font-size: 100px; }
+        .expert-content h2 { font-size: 48px; margin-bottom: 20px; }
+        .expert-content p { font-size: 16px; line-height: 1.9; color: rgba(0,0,0,0.65); margin-bottom: 20px; }
+        .expert-stats { display: flex; gap: 40px; margin-top: 30px; }
+        .expert-stat { text-align: center; }
+        .expert-stat .number { font-family: 'Bebas Neue', sans-serif; font-size: 48px; color: var(--black); }
+        .expert-stat .label { font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gray); }
+
+        /* Lead Form */
+        .lead-section { padding: 100px 0; background: var(--black); }
+        .lead-section .section-title { color: var(--white); }
+        .lead-section .section-eyebrow { color: rgba(255,255,255,0.5); }
+        .lead-section .section-divider { background: var(--white); }
+        .lead-form { max-width: 600px; margin: 0 auto; }
+        .lead-form input, .lead-form select, .lead-form textarea { width: 100%; padding: 18px 20px; font-size: 16px; border: none; margin-bottom: 15px; font-family: 'Inter', sans-serif; }
+        .lead-form textarea { min-height: 120px; resize: vertical; }
+        .lead-form input:focus, .lead-form select:focus, .lead-form textarea:focus { outline: 2px solid var(--white); }
+        .btn-submit { display: inline-block; width: 100%; padding: 18px 45px; background: var(--white); color: var(--black); font-size: 14px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; border: none; cursor: pointer; transition: all 0.3s ease; }
+        .btn-submit:hover { background: var(--off-white); }
+
+        /* Footer */
+        .footer { background: var(--black); padding: 80px 0 40px; }
+        .footer-content { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 60px; margin-bottom: 60px; }
+        .footer-brand { font-family: 'Bebas Neue', sans-serif; font-size: 32px; letter-spacing: 0.1em; color: var(--white); margin-bottom: 20px; }
+        .footer-tagline { font-size: 14px; color: rgba(255,255,255,0.5); line-height: 1.7; }
+        .footer-heading { font-family: 'Bebas Neue', sans-serif; font-size: 16px; color: rgba(255,255,255,0.4); letter-spacing: 0.2em; margin-bottom: 25px; }
+        .footer-links a { display: block; font-size: 14px; color: rgba(255,255,255,0.6); margin-bottom: 12px; }
+        .footer-links a:hover { color: var(--white); }
+        .footer-contact p { font-size: 14px; color: rgba(255,255,255,0.6); margin-bottom: 10px; }
+        .footer-contact a { color: rgba(255,255,255,0.8); }
+        .footer-contact a:hover { color: var(--white); }
+        .footer-bottom { border-top: 1px solid rgba(255,255,255,0.08); padding-top: 30px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 20px; }
+        .footer-copyright { font-size: 13px; color: rgba(255,255,255,0.35); }
+        .footer-disclaimer { font-size: 12px; color: rgba(255,255,255,0.25); }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .benefits-grid { grid-template-columns: 1fr; }
+            .features-grid { grid-template-columns: 1fr; }
+            .features-image { height: 300px; }
+            .expert-section { grid-template-columns: 1fr; }
+            .expert-image { height: 300px; }
+            .neighborhoods-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 992px) {
+            .nav-links { display: none; }
+            .nav-mobile-toggle { display: flex; }
+            .footer-content { grid-template-columns: 1fr 1fr; }
+        }
+        @media (max-width: 768px) {
+            .nav { padding: 20px; }
+            .hero-buttons { flex-direction: column; align-items: center; }
+            .btn-primary, .btn-secondary { width: 100%; max-width: 300px; text-align: center; }
+            .timeline-item { flex-direction: column; gap: 15px; }
+            .timeline-item::after { display: none; }
+            .neighborhoods-grid { grid-template-columns: 1fr; }
+            .expert-stats { flex-direction: column; gap: 20px; }
+            .footer-content { grid-template-columns: 1fr; gap: 40px; }
+            .footer-bottom { flex-direction: column; text-align: center; }
+            .container { padding: 0 20px; }
+        }
+
+        /* Mobile Nav */
+        .mobile-nav { display: none; position: fixed; top: 80px; left: 0; right: 0; background: var(--white); padding: 30px; border-bottom: 1px solid var(--light-gray); z-index: 999; }
+        .mobile-nav.active { display: block; }
+        .mobile-nav a { display: block; padding: 15px 0; font-size: 14px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; border-bottom: 1px solid var(--light-gray); color: var(--black); }
+    </style>
+</head>
+<body>
+
+    <nav class="nav" id="navbar">
+        <a href="index.html" class="nav-logo">PATRICK GODWIN</a>
+        <div class="nav-links">
+            <a href="index.html#listings">Buy</a>
+            <a href="index.html#statement">Sell</a>
+            <a href="index.html#communities">Communities</a>
+            <a href="military-pcs.html">Military/VA</a>
+            <div class="nav-dropdown">
+                <a href="#">Resources ▾</a>
+                <div class="nav-dropdown-content">
+                    <a href="mortgage-calculator.html">Mortgage Calculator</a>
+                    <a href="first-time-buyers.html">First-Time Buyers</a>
+                    <a href="seller-guide.html">Seller Guide</a>
+                    <a href="relocation-guide.html">Relocation Guide</a>
+                    <a href="home-value.html">Home Value</a>
+                    <a href="market-report.html">Market Report</a>
+                </div>
+            </div>
+            <a href="index.html#contact" class="nav-cta">Contact</a>
+        </div>
+        <div class="nav-mobile-toggle" onclick="toggleMobileNav()">
+            <span></span><span></span><span></span>
+        </div>
+    </nav>
+
+    <div class="mobile-nav" id="mobileNav">
+        <a href="index.html#listings">Buy</a>
+        <a href="index.html#statement">Sell</a>
+        <a href="index.html#communities">Communities</a>
+        <a href="military-pcs.html">Military/VA</a>
+        <a href="mortgage-calculator.html">Mortgage Calculator</a>
+        <a href="first-time-buyers.html">First-Time Buyers</a>
+        <a href="seller-guide.html">Seller Guide</a>
+        <a href="relocation-guide.html">Relocation Guide</a>
+        <a href="home-value.html">Home Value</a>
+        <a href="market-report.html">Market Report</a>
+        <a href="index.html#contact">Contact</a>
+    </div>
+
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-stars">★ ★ ★ ★ ★</div>
+            <h1>PCS TO<br>SOUTH CAROLINA</h1>
+            <p>Your mission: find the perfect home. My mission: make it happen. 200+ military families served. Zero down payment options. Let's get you home.</p>
+            <div class="hero-buttons">
+                <a href="#contact" class="btn-primary">Start Your Home Search</a>
+                <a href="#va-benefits" class="btn-secondary">VA Loan Benefits</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="section section-alt" id="va-benefits">
+        <div class="container">
+            <div class="section-header">
+                <p class="section-eyebrow">Your Benefits</p>
+                <h2 class="section-title">VA LOAN ADVANTAGES</h2>
+                <div class="section-divider"></div>
+            </div>
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <div class="benefit-icon">💰</div>
+                    <h3>$0 DOWN PAYMENT</h3>
+                    <p>Unlike conventional loans requiring 3-20% down, VA loans allow you to purchase with zero money down. Keep your savings for moving expenses and settling in.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">📉</div>
+                    <h3>NO PMI REQUIRED</h3>
+                    <p>Save hundreds per month. VA loans don't require private mortgage insurance, even with 0% down. That's money back in your pocket every single month.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">🏆</div>
+                    <h3>COMPETITIVE RATES</h3>
+                    <p>VA loans typically offer lower interest rates than conventional mortgages. Over 30 years, this can save you tens of thousands of dollars.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">🔄</div>
+                    <h3>REUSABLE BENEFIT</h3>
+                    <p>Your VA loan benefit can be used multiple times. Sell and buy again with each PCS. It's a lifetime benefit you've earned through service.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">📋</div>
+                    <h3>FLEXIBLE QUALIFYING</h3>
+                    <p>More lenient credit requirements and debt-to-income ratios than conventional loans. Your service counts for something.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">🛡️</div>
+                    <h3>VA PROTECTION</h3>
+                    <p>The VA advocates on your behalf. Limits on closing costs, required appraisals, and foreclosure prevention assistance protect your investment.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <div class="features-grid">
+                <div class="features-image"></div>
+                <div class="features-content">
+                    <h2>WHY COLUMBIA SC?</h2>
+                    <p>The Columbia metro area offers military families an exceptional quality of life with affordable housing, excellent schools, and a welcoming community that truly supports those who serve.</p>
+                    <ul class="features-list">
+                        <li>Cost of living 8% below national average</li>
+                        <li>Median home price $285K (well below national median)</li>
+                        <li>No state tax on military retirement pay</li>
+                        <li>Top-rated school districts in Lexington & Chapin</li>
+                        <li>300+ days of sunshine annually</li>
+                        <li>2 hours to mountains, 2 hours to beach</li>
+                        <li>Growing job market with 50+ Fortune 500 companies</li>
+                        <li>Strong military community and support network</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section section-alt">
+        <div class="container">
+            <div class="section-header">
+                <p class="section-eyebrow">Your Roadmap</p>
+                <h2 class="section-title">PCS HOME BUYING TIMELINE</h2>
+                <div class="section-divider"></div>
+            </div>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-marker">1</div>
+                    <div class="timeline-content">
+                        <h3>6+ MONTHS OUT: GET PRE-APPROVED</h3>
+                        <p>Obtain your Certificate of Eligibility (COE) and get pre-approved with a VA-savvy lender. Know exactly what you can afford before you start looking.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-marker">2</div>
+                    <div class="timeline-content">
+                        <h3>4-6 MONTHS OUT: CONNECT WITH PATRICK</h3>
+                        <p>Share your must-haves, timeline, and budget. I'll start sending you listings and can do virtual tours if you're not local yet.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-marker">3</div>
+                    <div class="timeline-content">
+                        <h3>2-4 MONTHS OUT: HOUSE HUNTING TRIP</h3>
+                        <p>Plan a visit to tour homes in person. I'll arrange a packed itinerary hitting your top choices plus neighborhoods you need to see.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-marker">4</div>
+                    <div class="timeline-content">
+                        <h3>OFFER & CONTRACT</h3>
+                        <p>Found the one? I'll write a competitive offer, negotiate on your behalf, and guide you through the contract process—even if you're remote.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-marker">5</div>
+                    <div class="timeline-content">
+                        <h3>30-45 DAYS: CLOSING</h3>
+                        <p>VA appraisal, inspection, and final loan approval. I coordinate everything so you can focus on your move. Remote closing available if needed.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-marker">6</div>
+                    <div class="timeline-content">
+                        <h3>WELCOME HOME</h3>
+                        <p>Keys in hand, mission accomplished. I'll connect you with movers, utilities, and everything you need to settle into your new community.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <p class="section-eyebrow">Near Fort Jackson</p>
+                <h2 class="section-title">TOP NEIGHBORHOODS FOR MILITARY FAMILIES</h2>
+                <div class="section-divider"></div>
+            </div>
+            <div class="neighborhoods-grid">
+                <div class="neighborhood-card">
+                    <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=600&q=80" alt="Lexington">
+                    <div class="neighborhood-overlay">
+                        <h3>LEXINGTON</h3>
+                        <span>15 min to Fort Jackson</span>
+                    </div>
+                </div>
+                <div class="neighborhood-card">
+                    <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=600&q=80" alt="Chapin">
+                    <div class="neighborhood-overlay">
+                        <h3>CHAPIN</h3>
+                        <span>25 min to Fort Jackson</span>
+                    </div>
+                </div>
+                <div class="neighborhood-card">
+                    <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=600&q=80" alt="Irmo">
+                    <div class="neighborhood-overlay">
+                        <h3>IRMO</h3>
+                        <span>20 min to Fort Jackson</span>
+                    </div>
+                </div>
+                <div class="neighborhood-card">
+                    <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=600&q=80" alt="Northeast Columbia">
+                    <div class="neighborhood-overlay">
+                        <h3>NE COLUMBIA</h3>
+                        <span>10 min to Fort Jackson</span>
+                    </div>
+                </div>
+                <div class="neighborhood-card">
+                    <img src="https://images.unsplash.com/photo-1605276374104-dee2a0ed3cd6?w=600&q=80" alt="Forest Acres">
+                    <div class="neighborhood-overlay">
+                        <h3>FOREST ACRES</h3>
+                        <span>12 min to Fort Jackson</span>
+                    </div>
+                </div>
+                <div class="neighborhood-card">
+                    <img src="https://images.unsplash.com/photo-1583608205776-bfd35f0d9f83?w=600&q=80" alt="Lake Murray">
+                    <div class="neighborhood-overlay">
+                        <h3>LAKE MURRAY</h3>
+                        <span>30 min to Fort Jackson</span>
+                    </div>
+                </div>
+                <div class="neighborhood-card">
+                    <img src="https://images.unsplash.com/photo-1570129477492-45c003edd2be?w=600&q=80" alt="West Columbia">
+                    <div class="neighborhood-overlay">
+                        <h3>WEST COLUMBIA</h3>
+                        <span>18 min to Fort Jackson</span>
+                    </div>
+                </div>
+                <div class="neighborhood-card">
+                    <img src="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=600&q=80" alt="Blythewood">
+                    <div class="neighborhood-overlay">
+                        <h3>BLYTHEWOOD</h3>
+                        <span>22 min to Fort Jackson</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section section-alt">
+        <div class="container">
+            <div class="section-header">
+                <p class="section-eyebrow">2024 Rates</p>
+                <h2 class="section-title">BAH FOR FORT JACKSON, SC</h2>
+                <div class="section-divider"></div>
+            </div>
+            <table class="bah-table">
+                <thead>
+                    <tr>
+                        <th>Pay Grade</th>
+                        <th>With Dependents</th>
+                        <th>Without Dependents</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>E-5</td><td>$1,587</td><td>$1,341</td></tr>
+                    <tr><td>E-6</td><td>$1,704</td><td>$1,458</td></tr>
+                    <tr><td>E-7</td><td>$1,818</td><td>$1,572</td></tr>
+                    <tr><td>E-8</td><td>$1,905</td><td>$1,689</td></tr>
+                    <tr><td>E-9</td><td>$1,989</td><td>$1,803</td></tr>
+                    <tr><td>O-1</td><td>$1,587</td><td>$1,341</td></tr>
+                    <tr><td>O-2</td><td>$1,704</td><td>$1,461</td></tr>
+                    <tr><td>O-3</td><td>$1,989</td><td>$1,743</td></tr>
+                    <tr><td>O-4</td><td>$2,199</td><td>$1,953</td></tr>
+                    <tr><td>O-5</td><td>$2,352</td><td>$2,106</td></tr>
+                </tbody>
+            </table>
+            <p class="bah-note">*2024 BAH rates for ZIP 29207 (Fort Jackson). Rates updated annually. Your actual BAH may vary.</p>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <div class="expert-section">
+                <div class="expert-image">👔</div>
+                <div class="expert-content">
+                    <h2>YOUR MILITARY RELOCATION EXPERT</h2>
+                    <p>I've been helping military families find their perfect home in the Columbia area for over 20 years. I understand the unique challenges of PCS moves—tight timelines, remote house hunting, VA loan requirements, and the stress of relocating your family.</p>
+                    <p>When you work with me, you get an agent who knows how to write offers that win, can coordinate everything while you're still stationed elsewhere, and will be there long after closing to help you settle in.</p>
+                    <p><strong>I don't just help you buy a house. I help you find a home.</strong></p>
+                    <div class="expert-stats">
+                        <div class="expert-stat">
+                            <div class="number">200+</div>
+                            <div class="label">Military Families Served</div>
+                        </div>
+                        <div class="expert-stat">
+                            <div class="number">100%</div>
+                            <div class="label">VA Loan Success Rate</div>
+                        </div>
+                        <div class="expert-stat">
+                            <div class="number">20</div>
+                            <div class="label">Years Experience</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="lead-section" id="contact">
+        <div class="container">
+            <div class="section-header">
+                <p class="section-eyebrow">Let's Connect</p>
+                <h2 class="section-title">START YOUR PCS HOME SEARCH</h2>
+                <div class="section-divider"></div>
+            </div>
+            <form class="lead-form" id="pcsForm">
+                <input type="text" name="name" placeholder="Full Name" required>
+                <input type="email" name="email" placeholder="Email Address" required>
+                <input type="tel" name="phone" placeholder="Phone Number" required>
+                <select name="rank" required>
+                    <option value="">Current Rank / Pay Grade</option>
+                    <option value="E1-E4">E1-E4</option>
+                    <option value="E5-E6">E5-E6</option>
+                    <option value="E7-E9">E7-E9</option>
+                    <option value="O1-O3">O1-O3</option>
+                    <option value="O4-O6">O4-O6</option>
+                    <option value="O7+">O7+</option>
+                    <option value="W1-W5">Warrant Officer</option>
+                </select>
+                <input type="text" name="reportDate" placeholder="Report Date (e.g., July 2026)">
+                <input type="text" name="budget" placeholder="Budget / Price Range">
+                <textarea name="message" placeholder="Tell me about your family, must-haves, and any questions..."></textarea>
+                <button type="submit" class="btn-submit">Send Message</button>
+            </form>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div>
+                    <div class="footer-brand">PATRICK GODWIN</div>
+                    <p class="footer-tagline">The Standard for South Carolina Real Estate. 20 years of trusted expertise in the Midlands.</p>
+                </div>
+                <div>
+                    <h4 class="footer-heading">Quick Links</h4>
+                    <div class="footer-links">
+                        <a href="index.html#listings">Search Homes</a>
+                        <a href="index.html#statement">Sell Your Home</a>
+                        <a href="index.html#communities">Communities</a>
+                        <a href="military-pcs.html">VA/Military</a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="footer-heading">Resources</h4>
+                    <div class="footer-links">
+                        <a href="mortgage-calculator.html">Mortgage Calculator</a>
+                        <a href="first-time-buyers.html">First-Time Buyers</a>
+                        <a href="market-report.html">Market Report</a>
+                        <a href="home-value.html">Home Value</a>
+                    </div>
+                </div>
+                <div class="footer-contact">
+                    <h4 class="footer-heading">Contact</h4>
+                    <p><a href="tel:8034132887">(803) 413-2887</a></p>
+                    <p><a href="mailto:patrickgodwin5@gmail.com">patrickgodwin5@gmail.com</a></p>
+                    <p><a href="https://buyingsc.com">BuyingSC.com</a></p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p class="footer-copyright">© 2026 Patrick Godwin. All Rights Reserved.</p>
+                <p class="footer-disclaimer">Patrick Godwin, REALTOR® | Real Broker, LLC</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Navbar scroll
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            navbar.classList.toggle('scrolled', window.scrollY > 50);
+        });
+
+        // Mobile nav
+        function toggleMobileNav() {
+            document.getElementById('mobileNav').classList.toggle('active');
+        }
+
+        // Form submission
+        document.getElementById('pcsForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const formData = new FormData(this);
+            const data = Object.fromEntries(formData.entries());
+            data.timestamp = new Date().toISOString();
+            data.source = 'military-pcs';
+            console.log('PCS lead:', data);
+            alert('Thank you! Patrick will contact you within 24 hours to start your home search.');
+            this.reset();
+        });
+    </script>
+
+</body>
+</html>

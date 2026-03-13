@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mortgage Calculator | Patrick Godwin - BuyingSC.com</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --black: #0a0a0a;
+            --white: #ffffff;
+            --off-white: #f8f7f5;
+            --light-gray: #eeece9;
+            --gray: #888888;
+        }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Inter', sans-serif; background: var(--white); color: var(--black); line-height: 1.6; }
+        h1, h2, h3, h4 { font-family: 'Bebas Neue', sans-serif; font-weight: 400; letter-spacing: 0.05em; }
+        a { text-decoration: none; color: inherit; transition: all 0.3s ease; }
+        .container { max-width: 1400px; margin: 0 auto; padding: 0 40px; }
+
+        /* Navigation */
+        .nav {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+            padding: 25px 50px; display: flex; justify-content: space-between; align-items: center;
+            transition: all 0.4s ease; background: var(--white); box-shadow: 0 2px 20px rgba(0,0,0,0.08);
+        }
+        .nav-logo { font-family: 'Bebas Neue', sans-serif; font-size: 28px; letter-spacing: 0.15em; color: var(--black); }
+        .nav-links { display: flex; align-items: center; gap: 40px; }
+        .nav-links a { font-size: 13px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--black); position: relative; }
+        .nav-links a::after { content: ''; position: absolute; bottom: -5px; left: 0; width: 0; height: 2px; background: var(--black); transition: width 0.3s ease; }
+        .nav-links a:hover::after { width: 100%; }
+        .nav-cta { background: var(--black); color: var(--white); padding: 14px 28px; font-size: 12px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; border: 2px solid var(--black); cursor: pointer; transition: all 0.3s ease; }
+        .nav-cta:hover { background: transparent; color: var(--black); }
+        .nav-mobile-toggle { display: none; flex-direction: column; gap: 6px; cursor: pointer; }
+        .nav-mobile-toggle span { width: 30px; height: 2px; background: var(--black); transition: all 0.3s ease; }
+        
+        /* Dropdown */
+        .nav-dropdown { position: relative; }
+        .nav-dropdown-content { display: none; position: absolute; top: 100%; left: 0; background: var(--white); min-width: 220px; box-shadow: 0 10px 40px rgba(0,0,0,0.1); border: 1px solid var(--light-gray); z-index: 1001; }
+        .nav-dropdown:hover .nav-dropdown-content { display: block; }
+        .nav-dropdown-content a { display: block; padding: 15px 20px; font-size: 13px; border-bottom: 1px solid var(--light-gray); }
+        .nav-dropdown-content a:last-child { border-bottom: none; }
+        .nav-dropdown-content a:hover { background: var(--off-white); }
+
+        /* Hero */
+        .page-hero {
+            padding: 180px 0 100px; background: var(--black); text-align: center;
+        }
+        .page-hero h1 { font-size: clamp(48px, 8vw, 80px); color: var(--white); margin-bottom: 20px; }
+        .page-hero p { font-size: 18px; color: rgba(255,255,255,0.7); max-width: 600px; margin: 0 auto; }
+
+        /* Calculator Section */
+        .calculator-section { padding: 80px 0; background: var(--white); }
+        .calc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; }
+        .calc-inputs { background: var(--off-white); padding: 50px; border: 1px solid var(--light-gray); }
+        .calc-inputs h2 { font-size: 32px; margin-bottom: 30px; }
+        .form-group { margin-bottom: 25px; }
+        .form-group label { display: block; font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gray); margin-bottom: 10px; }
+        .form-group input, .form-group select { width: 100%; padding: 16px 20px; font-size: 16px; border: 1px solid var(--light-gray); background: var(--white); font-family: 'Inter', sans-serif; transition: border-color 0.3s ease; }
+        .form-group input:focus, .form-group select:focus { outline: none; border-color: var(--black); }
+        .range-value { font-size: 24px; font-weight: 600; color: var(--black); margin-top: 10px; }
+        .calc-results { background: var(--white); padding: 50px; border: 2px solid var(--black); }
+        .calc-results h2 { font-size: 32px; margin-bottom: 30px; }
+        .result-main { text-align: center; padding: 40px; background: var(--black); color: var(--white); margin-bottom: 30px; }
+        .result-main .label { font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; opacity: 0.7; margin-bottom: 10px; }
+        .result-main .amount { font-family: 'Bebas Neue', sans-serif; font-size: 64px; }
+        .result-breakdown { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .result-item { padding: 20px; background: var(--off-white); text-align: center; }
+        .result-item .label { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gray); margin-bottom: 8px; }
+        .result-item .value { font-size: 24px; font-weight: 600; }
+
+        /* Amortization */
+        .amortization-section { padding: 80px 0; background: var(--off-white); }
+        .section-header { text-align: center; margin-bottom: 50px; }
+        .section-eyebrow { font-size: 12px; font-weight: 600; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gray); margin-bottom: 15px; }
+        .section-title { font-size: clamp(36px, 5vw, 50px); color: var(--black); }
+        .section-divider { width: 50px; height: 2px; background: var(--black); margin: 20px auto 0; }
+        .amort-table { width: 100%; border-collapse: collapse; background: var(--white); }
+        .amort-table th, .amort-table td { padding: 15px 20px; text-align: left; border-bottom: 1px solid var(--light-gray); }
+        .amort-table th { font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gray); background: var(--off-white); }
+        .amort-table tbody tr:hover { background: var(--off-white); }
+        .amort-toggle { text-align: center; margin-top: 30px; }
+        .btn-outline { display: inline-block; padding: 16px 40px; border: 2px solid var(--black); color: var(--black); font-size: 13px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; background: transparent; cursor: pointer; transition: all 0.3s ease; }
+        .btn-outline:hover { background: var(--black); color: var(--white); }
+
+        /* Lead Form */
+        .lead-section { padding: 100px 0; background: var(--black); }
+        .lead-section .section-title { color: var(--white); }
+        .lead-section .section-eyebrow { color: rgba(255,255,255,0.5); }
+        .lead-section .section-divider { background: var(--white); }
+        .lead-form { max-width: 600px; margin: 0 auto; }
+        .lead-form input { width: 100%; padding: 18px 20px; font-size: 16px; border: none; margin-bottom: 15px; font-family: 'Inter', sans-serif; }
+        .lead-form input:focus { outline: 2px solid var(--white); }
+        .btn-primary { display: inline-block; width: 100%; padding: 18px 45px; background: var(--white); color: var(--black); font-size: 14px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; border: none; cursor: pointer; transition: all 0.3s ease; }
+        .btn-primary:hover { background: var(--off-white); transform: translateY(-2px); }
+
+        /* Footer */
+        .footer { background: var(--black); padding: 80px 0 40px; }
+        .footer-content { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 60px; margin-bottom: 60px; }
+        .footer-brand { font-family: 'Bebas Neue', sans-serif; font-size: 32px; letter-spacing: 0.1em; color: var(--white); margin-bottom: 20px; }
+        .footer-tagline { font-size: 14px; color: rgba(255,255,255,0.5); line-height: 1.7; }
+        .footer-heading { font-family: 'Bebas Neue', sans-serif; font-size: 16px; color: rgba(255,255,255,0.4); letter-spacing: 0.2em; margin-bottom: 25px; }
+        .footer-links a { display: block; font-size: 14px; color: rgba(255,255,255,0.6); margin-bottom: 12px; }
+        .footer-links a:hover { color: var(--white); }
+        .footer-contact p { font-size: 14px; color: rgba(255,255,255,0.6); margin-bottom: 10px; }
+        .footer-contact a { color: rgba(255,255,255,0.8); }
+        .footer-contact a:hover { color: var(--white); }
+        .footer-bottom { border-top: 1px solid rgba(255,255,255,0.08); padding-top: 30px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 20px; }
+        .footer-copyright { font-size: 13px; color: rgba(255,255,255,0.35); }
+        .footer-disclaimer { font-size: 12px; color: rgba(255,255,255,0.25); }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .nav-links { display: none; }
+            .nav-mobile-toggle { display: flex; }
+            .calc-grid { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 768px) {
+            .nav { padding: 20px; }
+            .result-breakdown { grid-template-columns: 1fr; }
+            .footer-content { grid-template-columns: 1fr; gap: 40px; }
+            .footer-bottom { flex-direction: column; text-align: center; }
+            .container { padding: 0 20px; }
+        }
+
+        /* Mobile Nav */
+        .mobile-nav { display: none; position: fixed; top: 80px; left: 0; right: 0; background: var(--white); padding: 30px; border-bottom: 1px solid var(--light-gray); z-index: 999; }
+        .mobile-nav.active { display: block; }
+        .mobile-nav a { display: block; padding: 15px 0; font-size: 14px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; border-bottom: 1px solid var(--light-gray); }
+    </style>
+</head>
+<body>
+
+    <nav class="nav">
+        <a href="index.html" class="nav-logo">PATRICK GODWIN</a>
+        <div class="nav-links">
+            <a href="index.html#listings">Buy</a>
+            <a href="index.html#statement">Sell</a>
+            <a href="index.html#communities">Communities</a>
+            <a href="military-pcs.html">Military/VA</a>
+            <div class="nav-dropdown">
+                <a href="#">Resources ▾</a>
+                <div class="nav-dropdown-content">
+                    <a href="mortgage-calculator.html">Mortgage Calculator</a>
+                    <a href="first-time-buyers.html">First-Time Buyers</a>
+                    <a href="seller-guide.html">Seller Guide</a>
+                    <a href="relocation-guide.html">Relocation Guide</a>
+                    <a href="home-value.html">Home Value</a>
+                    <a href="market-report.html">Market Report</a>
+                </div>
+            </div>
+            <a href="index.html#contact" class="nav-cta">Contact</a>
+        </div>
+        <div class="nav-mobile-toggle" onclick="toggleMobileNav()">
+            <span></span><span></span><span></span>
+        </div>
+    </nav>
+
+    <div class="mobile-nav" id="mobileNav">
+        <a href="index.html#listings">Buy</a>
+        <a href="index.html#statement">Sell</a>
+        <a href="index.html#communities">Communities</a>
+        <a href="military-pcs.html">Military/VA</a>
+        <a href="mortgage-calculator.html">Mortgage Calculator</a>
+        <a href="first-time-buyers.html">First-Time Buyers</a>
+        <a href="seller-guide.html">Seller Guide</a>
+        <a href="relocation-guide.html">Relocation Guide</a>
+        <a href="home-value.html">Home Value</a>
+        <a href="market-report.html">Market Report</a>
+        <a href="index.html#contact">Contact</a>
+    </div>
+
+    <section class="page-hero">
+        <div class="container">
+            <h1>MORTGAGE CALCULATOR</h1>
+            <p>Estimate your monthly payment and see what you can afford in the Columbia SC market.</p>
+        </div>
+    </section>
+
+    <section class="calculator-section">
+        <div class="container">
+            <div class="calc-grid">
+                <div class="calc-inputs">
+                    <h2>CALCULATE YOUR PAYMENT</h2>
+                    <div class="form-group">
+                        <label>Home Price</label>
+                        <input type="number" id="homePrice" value="300000" min="50000" max="2000000" step="5000">
+                    </div>
+                    <div class="form-group">
+                        <label>Down Payment (%)</label>
+                        <input type="range" id="downPaymentPct" value="20" min="0" max="50" step="1">
+                        <div class="range-value"><span id="downPaymentDisplay">20</span>% ($<span id="downPaymentAmount">60,000</span>)</div>
+                    </div>
+                    <div class="form-group">
+                        <label>Loan Term</label>
+                        <select id="loanTerm">
+                            <option value="30">30 Years</option>
+                            <option value="20">20 Years</option>
+                            <option value="15">15 Years</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Interest Rate (%)</label>
+                        <input type="number" id="interestRate" value="6.5" min="1" max="15" step="0.125">
+                    </div>
+                    <div class="form-group">
+                        <label>Annual Property Tax Rate (%) — SC Avg: 0.57%</label>
+                        <input type="number" id="taxRate" value="0.57" min="0" max="3" step="0.01">
+                    </div>
+                    <div class="form-group">
+                        <label>Annual Home Insurance ($)</label>
+                        <input type="number" id="insurance" value="1500" min="0" max="10000" step="100">
+                    </div>
+                </div>
+                <div class="calc-results">
+                    <h2>YOUR ESTIMATED PAYMENT</h2>
+                    <div class="result-main">
+                        <div class="label">Monthly Payment (PITI)</div>
+                        <div class="amount" id="monthlyPayment">$1,896</div>
+                    </div>
+                    <div class="result-breakdown">
+                        <div class="result-item">
+                            <div class="label">Principal & Interest</div>
+                            <div class="value" id="principalInterest">$1,516</div>
+                        </div>
+                        <div class="result-item">
+                            <div class="label">Property Tax</div>
+                            <div class="value" id="monthlyTax">$143</div>
+                        </div>
+                        <div class="result-item">
+                            <div class="label">Insurance</div>
+                            <div class="value" id="monthlyInsurance">$125</div>
+                        </div>
+                        <div class="result-item">
+                            <div class="label">Loan Amount</div>
+                            <div class="value" id="loanAmount">$240,000</div>
+                        </div>
+                        <div class="result-item">
+                            <div class="label">Total Interest</div>
+                            <div class="value" id="totalInterest">$305,763</div>
+                        </div>
+                        <div class="result-item">
+                            <div class="label">Total Cost</div>
+                            <div class="value" id="totalCost">$605,763</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="amortization-section">
+        <div class="container">
+            <div class="section-header">
+                <p class="section-eyebrow">Year by Year</p>
+                <h2 class="section-title">AMORTIZATION SCHEDULE</h2>
+                <div class="section-divider"></div>
+            </div>
+            <table class="amort-table">
+                <thead>
+                    <tr>
+                        <th>Year</th>
+                        <th>Beginning Balance</th>
+                        <th>Principal Paid</th>
+                        <th>Interest Paid</th>
+                        <th>Ending Balance</th>
+                    </tr>
+                </thead>
+                <tbody id="amortBody"></tbody>
+            </table>
+            <div class="amort-toggle">
+                <button class="btn-outline" id="showMoreBtn" onclick="toggleAmort()">Show Full Schedule</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="lead-section">
+        <div class="container">
+            <div class="section-header">
+                <p class="section-eyebrow">Ready to Buy?</p>
+                <h2 class="section-title">GET PRE-APPROVED TODAY</h2>
+                <div class="section-divider"></div>
+            </div>
+            <form class="lead-form" id="preApprovalForm">
+                <input type="text" name="name" placeholder="Full Name" required>
+                <input type="email" name="email" placeholder="Email Address" required>
+                <input type="tel" name="phone" placeholder="Phone Number" required>
+                <input type="text" name="purchasePrice" placeholder="Estimated Purchase Price" required>
+                <button type="submit" class="btn-primary">Get Pre-Approval Info</button>
+            </form>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div>
+                    <div class="footer-brand">PATRICK GODWIN</div>
+                    <p class="footer-tagline">The Standard for South Carolina Real Estate. 20 years of trusted expertise in the Midlands.</p>
+                </div>
+                <div>
+                    <h4 class="footer-heading">Quick Links</h4>
+                    <div class="footer-links">
+                        <a href="index.html#listings">Search Homes</a>
+                        <a href="index.html#statement">Sell Your Home</a>
+                        <a href="index.html#communities">Communities</a>
+                        <a href="military-pcs.html">VA/Military</a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="footer-heading">Resources</h4>
+                    <div class="footer-links">
+                        <a href="mortgage-calculator.html">Mortgage Calculator</a>
+                        <a href="first-time-buyers.html">First-Time Buyers</a>
+                        <a href="market-report.html">Market Report</a>
+                        <a href="home-value.html">Home Value</a>
+                    </div>
+                </div>
+                <div class="footer-contact">
+                    <h4 class="footer-heading">Contact</h4>
+                    <p><a href="tel:8034132887">(803) 413-2887</a></p>
+                    <p><a href="mailto:patrickgodwin5@gmail.com">patrickgodwin5@gmail.com</a></p>
+                    <p><a href="https://buyingsc.com">BuyingSC.com</a></p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p class="footer-copyright">© 2026 Patrick Godwin. All Rights Reserved.</p>
+                <p class="footer-disclaimer">Patrick Godwin, REALTOR® | Real Broker, LLC</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile nav toggle
+        function toggleMobileNav() {
+            document.getElementById('mobileNav').classList.toggle('active');
+        }
+
+        // Calculator logic
+        const inputs = ['homePrice', 'downPaymentPct', 'loanTerm', 'interestRate', 'taxRate', 'insurance'];
+        inputs.forEach(id => document.getElementById(id).addEventListener('input', calculate));
+
+        let showAllYears = false;
+
+        function calculate() {
+            const homePrice = parseFloat(document.getElementById('homePrice').value) || 0;
+            const downPct = parseFloat(document.getElementById('downPaymentPct').value) || 0;
+            const years = parseInt(document.getElementById('loanTerm').value) || 30;
+            const rate = parseFloat(document.getElementById('interestRate').value) || 0;
+            const taxRate = parseFloat(document.getElementById('taxRate').value) || 0;
+            const insurance = parseFloat(document.getElementById('insurance').value) || 0;
+
+            const downPayment = homePrice * (downPct / 100);
+            const loanAmount = homePrice - downPayment;
+            const monthlyRate = rate / 100 / 12;
+            const numPayments = years * 12;
+
+            // Monthly P&I
+            let monthlyPI = 0;
+            if (monthlyRate > 0) {
+                monthlyPI = loanAmount * (monthlyRate * Math.pow(1 + monthlyRate, numPayments)) / (Math.pow(1 + monthlyRate, numPayments) - 1);
+            } else {
+                monthlyPI = loanAmount / numPayments;
+            }
+
+            const monthlyTax = (homePrice * (taxRate / 100)) / 12;
+            const monthlyIns = insurance / 12;
+            const totalMonthly = monthlyPI + monthlyTax + monthlyIns;
+            const totalInterest = (monthlyPI * numPayments) - loanAmount;
+            const totalCost = loanAmount + totalInterest;
+
+            // Update displays
+            document.getElementById('downPaymentDisplay').textContent = downPct;
+            document.getElementById('downPaymentAmount').textContent = formatNum(downPayment);
+            document.getElementById('monthlyPayment').textContent = '$' + formatNum(totalMonthly);
+            document.getElementById('principalInterest').textContent = '$' + formatNum(monthlyPI);
+            document.getElementById('monthlyTax').textContent = '$' + formatNum(monthlyTax);
+            document.getElementById('monthlyInsurance').textContent = '$' + formatNum(monthlyIns);
+            document.getElementById('loanAmount').textContent = '$' + formatNum(loanAmount);
+            document.getElementById('totalInterest').textContent = '$' + formatNum(totalInterest);
+            document.getElementById('totalCost').textContent = '$' + formatNum(totalCost);
+
+            // Amortization
+            buildAmortization(loanAmount, monthlyRate, monthlyPI, years);
+        }
+
+        function buildAmortization(principal, monthlyRate, monthlyPayment, years) {
+            const tbody = document.getElementById('amortBody');
+            tbody.innerHTML = '';
+            let balance = principal;
+            const displayYears = showAllYears ? years : Math.min(5, years);
+
+            for (let year = 1; year <= displayYears; year++) {
+                let yearPrincipal = 0;
+                let yearInterest = 0;
+                const startBalance = balance;
+
+                for (let month = 0; month < 12 && balance > 0; month++) {
+                    const interestPayment = balance * monthlyRate;
+                    const principalPayment = Math.min(monthlyPayment - interestPayment, balance);
+                    yearInterest += interestPayment;
+                    yearPrincipal += principalPayment;
+                    balance -= principalPayment;
+                }
+
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${year}</td>
+                    <td>$${formatNum(startBalance)}</td>
+                    <td>$${formatNum(yearPrincipal)}</td>
+                    <td>$${formatNum(yearInterest)}</td>
+                    <td>$${formatNum(Math.max(0, balance))}</td>
+                `;
+                tbody.appendChild(row);
+            }
+        }
+
+        function toggleAmort() {
+            showAllYears = !showAllYears;
+            document.getElementById('showMoreBtn').textContent = showAllYears ? 'Show Less' : 'Show Full Schedule';
+            calculate();
+        }
+
+        function formatNum(n) {
+            return Math.round(n).toLocaleString();
+        }
+
+        // Form submission
+        document.getElementById('preApprovalForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const formData = new FormData(this);
+            const data = Object.fromEntries(formData.entries());
+            data.timestamp = new Date().toISOString();
+            data.source = 'mortgage-calculator';
+            console.log('Pre-approval lead:', data);
+            alert('Thank you! Patrick will contact you shortly about getting pre-approved.');
+            this.reset();
+        });
+
+        // Initial calculation
+        calculate();
+    </script>
+
+</body>
+</html>

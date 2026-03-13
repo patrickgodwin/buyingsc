@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>First-Time Home Buyers Guide | Patrick Godwin - BuyingSC.com</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --black: #0a0a0a;
+            --white: #ffffff;
+            --off-white: #f8f7f5;
+            --light-gray: #eeece9;
+            --gray: #888888;
+        }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Inter', sans-serif; background: var(--white); color: var(--black); line-height: 1.6; }
+        h1, h2, h3, h4 { font-family: 'Bebas Neue', sans-serif; font-weight: 400; letter-spacing: 0.05em; }
+        a { text-decoration: none; color: inherit; transition: all 0.3s ease; }
+        .container { max-width: 1400px; margin: 0 auto; padding: 0 40px; }
+
+        /* Navigation */
+        .nav {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+            padding: 25px 50px; display: flex; justify-content: space-between; align-items: center;
+            transition: all 0.4s ease; background: transparent;
+        }
+        .nav.scrolled { background: var(--white); box-shadow: 0 2px 20px rgba(0,0,0,0.08); }
+        .nav.scrolled .nav-logo, .nav.scrolled .nav-links a { color: var(--black); }
+        .nav.scrolled .nav-mobile-toggle span { background: var(--black); }
+        .nav-logo { font-family: 'Bebas Neue', sans-serif; font-size: 28px; letter-spacing: 0.15em; color: var(--white); }
+        .nav-links { display: flex; align-items: center; gap: 40px; }
+        .nav-links a { font-size: 13px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--white); position: relative; }
+        .nav-links a::after { content: ''; position: absolute; bottom: -5px; left: 0; width: 0; height: 2px; background: currentColor; transition: width 0.3s ease; }
+        .nav-links a:hover::after { width: 100%; }
+        .nav-cta { background: var(--white); color: var(--black); padding: 14px 28px; font-size: 12px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; border: 2px solid var(--white); cursor: pointer; transition: all 0.3s ease; }
+        .nav.scrolled .nav-cta { background: var(--black); color: var(--white); border-color: var(--black); }
+        .nav-cta:hover { background: transparent; color: var(--white); }
+        .nav.scrolled .nav-cta:hover { background: transparent; color: var(--black); }
+        .nav-mobile-toggle { display: none; flex-direction: column; gap: 6px; cursor: pointer; }
+        .nav-mobile-toggle span { width: 30px; height: 2px; background: var(--white); transition: all 0.3s ease; }
+
+        /* Dropdown */
+        .nav-dropdown { position: relative; }
+        .nav-dropdown-content { display: none; position: absolute; top: 100%; left: 0; background: var(--white); min-width: 220px; box-shadow: 0 10px 40px rgba(0,0,0,0.1); border: 1px solid var(--light-gray); z-index: 1001; }
+        .nav-dropdown:hover .nav-dropdown-content { display: block; }
+        .nav-dropdown-content a { display: block; padding: 15px 20px; font-size: 13px; color: var(--black) !important; border-bottom: 1px solid var(--light-gray); }
+        .nav-dropdown-content a:last-child { border-bottom: none; }
+        .nav-dropdown-content a:hover { background: var(--off-white); }
+
+        /* Hero */
+        .hero {
+            min-height: 100vh; display: flex; align-items: center; justify-content: center; text-align: center;
+            position: relative; overflow: hidden;
+            background: linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=1920&q=80') center/cover;
+        }
+        .hero-content { position: relative; z-index: 10; max-width: 1000px; padding: 0 20px; }
+        .hero h1 { font-size: clamp(50px, 10vw, 110px); color: var(--white); line-height: 0.95; margin-bottom: 30px; }
+        .hero p { font-size: 20px; color: rgba(255,255,255,0.8); max-width: 700px; margin: 0 auto 40px; }
+        .hero-buttons { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; }
+        .btn-primary { display: inline-block; padding: 18px 45px; background: var(--white); color: var(--black); font-size: 14px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; border: 2px solid var(--white); cursor: pointer; transition: all 0.3s ease; }
+        .btn-primary:hover { background: transparent; color: var(--white); }
+        .btn-secondary { display: inline-block; padding: 18px 45px; background: transparent; color: var(--white); font-size: 14px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; border: 2px solid rgba(255,255,255,0.6); cursor: pointer; transition: all 0.3s ease; }
+        .btn-secondary:hover { background: var(--white); color: var(--black); }
+
+        /* Section Styles */
+        .section { padding: 100px 0; }
+        .section-alt { background: var(--off-white); }
+        .section-dark { background: var(--black); color: var(--white); }
+        .section-header { text-align: center; margin-bottom: 60px; }
+        .section-eyebrow { font-size: 12px; font-weight: 600; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gray); margin-bottom: 15px; }
+        .section-dark .section-eyebrow { color: rgba(255,255,255,0.5); }
+        .section-title { font-size: clamp(36px, 5vw, 56px); color: var(--black); }
+        .section-dark .section-title { color: var(--white); }
+        .section-divider { width: 50px; height: 2px; background: var(--black); margin: 20px auto 0; }
+        .section-dark .section-divider { background: var(--white); }
+
+        /* Steps */
+        .steps-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 40px; }
+        .step-card { background: var(--white); padding: 40px; border: 1px solid var(--light-gray); display: flex; gap: 25px; transition: all 0.3s ease; }
+        .step-card:hover { border-color: var(--black); box-shadow: 0 10px 40px rgba(0,0,0,0.08); }
+        .step-number { width: 60px; height: 60px; background: var(--black); color: var(--white); font-family: 'Bebas Neue', sans-serif; font-size: 28px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+        .step-content h3 { font-size: 24px; margin-bottom: 10px; }
+        .step-content p { font-size: 15px; color: var(--gray); line-height: 1.7; }
+
+        /* Assistance Programs */
+        .programs-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+        .program-card { background: var(--white); padding: 40px; border: 1px solid var(--light-gray); text-align: center; transition: all 0.3s ease; }
+        .program-card:hover { border-color: var(--black); transform: translateY(-5px); box-shadow: 0 15px 50px rgba(0,0,0,0.1); }
+        .program-icon { font-size: 48px; margin-bottom: 20px; }
+        .program-card h3 { font-size: 22px; margin-bottom: 15px; }
+        .program-card p { font-size: 15px; color: var(--gray); line-height: 1.7; margin-bottom: 20px; }
+        .program-amount { font-family: 'Bebas Neue', sans-serif; font-size: 36px; color: var(--black); }
+
+        /* Mistakes */
+        .mistakes-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 30px; }
+        .mistake-card { background: var(--off-white); padding: 30px; border-left: 4px solid var(--black); }
+        .mistake-card h3 { font-size: 20px; margin-bottom: 10px; color: var(--black); }
+        .mistake-card p { font-size: 15px; color: var(--gray); line-height: 1.7; }
+
+        /* FAQ */
+        .faq-list { max-width: 900px; margin: 0 auto; }
+        .faq-item { border-bottom: 1px solid var(--light-gray); }
+        .faq-question { padding: 25px 0; cursor: pointer; display: flex; justify-content: space-between; align-items: center; font-size: 18px; font-weight: 500; }
+        .faq-question::after { content: '+'; font-size: 24px; color: var(--gray); transition: transform 0.3s ease; }
+        .faq-item.active .faq-question::after { transform: rotate(45deg); }
+        .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.3s ease; }
+        .faq-answer-inner { padding: 0 0 25px; font-size: 15px; color: var(--gray); line-height: 1.8; }
+        .faq-item.active .faq-answer { max-height: 500px; }
+
+        /* Lead Form */
+        .lead-section { padding: 100px 0; background: var(--black); }
+        .lead-section .section-title { color: var(--white); }
+        .lead-section .section-eyebrow { color: rgba(255,255,255,0.5); }
+        .lead-section .section-divider { background: var(--white); }
+        .lead-form { max-width: 600px; margin: 0 auto; }
+        .lead-form input, .lead-form select { width: 100%; padding: 18px 20px; font-size: 16px; border: none; margin-bottom: 15px; font-family: 'Inter', sans-serif; }
+        .lead-form input:focus, .lead-form select:focus { outline: 2px solid var(--white); }
+        .btn-submit { display: inline-block; width: 100%; padding: 18px 45px; background: var(--white); color: var(--black); font-size: 14px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; border: none; cursor: pointer; transition: all 0.3s ease; }
+        .btn-submit:hover { background: var(--off-white); }
+
+        /* Footer */
+        .footer { background: var(--black); padding: 80px 0 40px; }
+        .footer-content { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 60px; margin-bottom: 60px; }
+        .footer-brand { font-family: 'Bebas Neue', sans-serif; font-size: 32px; letter-spacing: 0.1em; color: var(--white); margin-bottom: 20px; }
+        .footer-tagline { font-size: 14px; color: rgba(255,255,255,0.5); line-height: 1.7; }
+        .footer-heading { font-family: 'Bebas Neue', sans-serif; font-size: 16px; color: rgba(255,255,255,0.4); letter-spacing: 0.2em; margin-bottom: 25px; }
+        .footer-links a { display: block; font-size: 14px; color: rgba(255,255,255,0.6); margin-bottom: 12px; }
+        .footer-links a:hover { color: var(--white); }
+        .footer-contact p { font-size: 14px; color: rgba(255,255,255,0.6); margin-bottom: 10px; }
+        .footer-contact a { color: rgba(255,255,255,0.8); }
+        .footer-contact a:hover { color: var(--white); }
+        .footer-bottom { border-top: 1px solid rgba(255,255,255,0.08); padding-top: 30px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 20px; }
+        .footer-copyright { font-size: 13px; color: rgba(255,255,255,0.35); }
+        .footer-disclaimer { font-size: 12px; color: rgba(255,255,255,0.25); }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .steps-grid { grid-template-columns: 1fr; }
+            .programs-grid { grid-template-columns: 1fr; }
+            .mistakes-grid { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 992px) {
+            .nav-links { display: none; }
+            .nav-mobile-toggle { display: flex; }
+            .footer-content { grid-template-columns: 1fr 1fr; }
+        }
+        @media (max-width: 768px) {
+            .nav { padding: 20px; }
+            .hero-buttons { flex-direction: column; align-items: center; }
+            .btn-primary, .btn-secondary { width: 100%; max-width: 300px; text-align: center; }
+            .step-card { flex-direction: column; }
+            .footer-content { grid-template-columns: 1fr; gap: 40px; }
+            .footer-bottom { flex-direction: column; text-align: center; }
+            .container { padding: 0 20px; }
+        }
+
+        /* Mobile Nav */
+        .mobile-nav { display: none; position: fixed; top: 80px; left: 0; right: 0; background: var(--white); padding: 30px; border-bottom: 1px solid var(--light-gray); z-index: 999; }
+        .mobile-nav.active { display: block; }
+        .mobile-nav a { display: block; padding: 15px 0; font-size: 14px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; border-bottom: 1px solid var(--light-gray); color: var(--black); }
+    </style>
+</head>
+<body>
+
+    <nav class="nav" id="navbar">
+        <a href="index.html" class="nav-logo">PATRICK GODWIN</a>
+        <div class="nav-links">
+            <a href="index.html#listings">Buy</a>
+            <a href="index.html#statement">Sell</a>
+            <a href="index.html#communities">Communities</a>
+            <a href="military-pcs.html">Military/VA</a>
+            <div class="nav-dropdown">
+                <a href="#">Resources ▾</a>
+                <div class="nav-dropdown-content">
+                    <a href="mortgage-calculator.html">Mortgage Calculator</a>
+                    <a href="first-time-buyers.html">First-Time Buyers</a>
+                    <a href="seller-guide.html">Seller Guide</a>
+                    <a href="relocation-guide.html">Relocation Guide</a>
+                    <a href="home-value.html">Home Value</a>
+                    <a href="market-report.html">Market Report</a>
+                </div>
+            </div>
+            <a href="index.html#contact" class="nav-cta">Contact</a>
+        </div>
+        <div class="nav-mobile-toggle" onclick="toggleMobileNav()">
+            <span></span><span></span><span></span>
+        </div>
+    </nav>
+
+    <div class="mobile-nav" id="mobileNav">
+        <a href="index.html#listings">Buy</a>
+        <a href="index.html#statement">Sell</a>
+        <a href="index.html#communities">Communities</a>
+        <a href="military-pcs.html">Military/VA</a>
+        <a href="mortgage-calculator.html">Mortgage Calculator</a>
+        <a href="first-time-buyers.html">First-Time Buyers</a>
+        <a href="seller-guide.html">Seller Guide</a>
+        <a href="relocation-guide.html">Relocation Guide</a>
+        <a href="home-value.html">Home Value</a>
+        <a href="market-report.html">Market Report</a>
+        <a href="index.html#contact">Contact</a>
+    </div>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>YOUR FIRST HOME<br>STARTS HERE</h1>
+            <p>Buying your first home doesn't have to be overwhelming. With the right guidance, down payment assistance, and a proven process, you'll have keys in hand before you know it.</p>
+            <div class="hero-buttons">
+                <a href="#steps" class="btn-primary">See The 10 Steps</a>
+                <a href="#assistance" class="btn-secondary">Down Payment Help</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="section section-alt" id="steps">
+        <div class="container">
+            <div class="section-header">
+                <p class="section-eyebrow">Your Roadmap</p>
+                <h2 class="section-title">10 STEPS TO YOUR FIRST HOME</h2>
+                <div class="section-divider"></div>
+            </div>
+            <div class="steps-grid">
+                <div class="step-card">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h3>CHECK YOUR CREDIT</h3>
+                        <p>Pull your credit report from all three bureaus. Most lenders want 620+ for conventional loans, 580+ for FHA. If you need to improve, I can connect you with resources.</p>
+                    </div>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h3>DETERMINE YOUR BUDGET</h3>
+                        <p>Calculate what you can truly afford—not just what you qualify for. Include property taxes, insurance, HOA, maintenance, and a cushion for the unexpected.</p>
+                    </div>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h3>GET PRE-APPROVED</h3>
+                        <p>A pre-approval letter shows sellers you're serious. It tells you exactly what you can borrow and locks in your rate. This is essential before house hunting.</p>
+                    </div>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <h3>CHOOSE YOUR AGENT</h3>
+                        <p>Work with an experienced buyer's agent (like me!) who knows the Columbia market, can negotiate on your behalf, and will guide you through every step.</p>
+                    </div>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">5</div>
+                    <div class="step-content">
+                        <h3>DEFINE YOUR MUST-HAVES</h3>
+                        <p>Make a list: bedrooms, location, commute time, school districts, yard, garage. Separate needs from wants. Be realistic but don't settle on dealbreakers.</p>
+                    </div>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">6</div>
+                    <div class="step-content">
+                        <h3>START TOURING HOMES</h3>
+                        <p>I'll set up a search based on your criteria and we'll tour homes that match. Take notes, ask questions, and don't rush—this is a big decision.</p>
+                    </div>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">7</div>
+                    <div class="step-content">
+                        <h3>MAKE AN OFFER</h3>
+                        <p>Found the one? I'll write a competitive offer, advise on price strategy, and negotiate terms. We'll include contingencies to protect you while staying attractive to sellers.</p>
+                    </div>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">8</div>
+                    <div class="step-content">
+                        <h3>HOME INSPECTION</h3>
+                        <p>Hire a licensed inspector to examine the property. Review the report carefully. We can negotiate repairs or credits, or walk away if major issues arise.</p>
+                    </div>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">9</div>
+                    <div class="step-content">
+                        <h3>FINAL LOAN APPROVAL</h3>
+                        <p>Your lender completes underwriting, orders the appraisal, and gives final approval. Don't make big purchases, change jobs, or open credit lines during this time!</p>
+                    </div>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">10</div>
+                    <div class="step-content">
+                        <h3>CLOSING DAY</h3>
+                        <p>Sign the paperwork, get your keys, and celebrate! I'll be there to ensure everything goes smoothly. Welcome to homeownership—you did it!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="assistance">
+        <div class="container">
+            <div class="section-header">
+                <p class="section-eyebrow">Money to Help</p>
+                <h2 class="section-title">SC DOWN PAYMENT ASSISTANCE</h2>
+                <div class="section-divider"></div>
+            </div>
+            <div class="programs-grid">
+                <div class="program-card">
+                    <div class="program-icon">🏠</div>
+                    <h3>SC HOUSING HOMEBUYER PROGRAM</h3>
+                    <p>Down payment assistance for first-time buyers with income limits. Forgivable after 10 years if you stay in the home.</p>
+                    <div class="program-amount">Up to $8,500</div>
+                </div>
+                <div class="program-card">
+                    <div class="program-icon">👨‍👩‍👧</div>
+                    <h3>PALMETTO HOME ADVANTAGE</h3>
+                    <p>Up to 4% of the loan amount for down payment and closing costs. Available to buyers at or below 80% AMI.</p>
+                    <div class="program-amount">Up to 4%</div>
+                </div>
+                <div class="program-card">
+                    <div class="program-icon">🎖️</div>
+                    <h3>VA LOAN (MILITARY)</h3>
+                    <p>Veterans and active duty can purchase with zero down payment, no PMI, and competitive rates. The ultimate first-time buyer benefit.</p>
+                    <div class="program-amount">$0 Down</div>
+                </div>
+                <div class="program-card">
+                    <div class="program-icon">🌾</div>
+                    <h3>USDA RURAL DEVELOPMENT</h3>
+                    <p>100% financing for homes in eligible rural areas (many Columbia suburbs qualify). No down payment required.</p>
+                    <div class="program-amount">$0 Down</div>
+                </div>
+                <div class="program-card">
+                    <div class="program-icon">🏛️</div>
+                    <h3>FHA LOAN</h3>
+                    <p>Only 3.5% down with credit scores as low as 580. More flexible qualifying guidelines than conventional loans.</p>
+                    <div class="program-amount">3.5% Down</div>
+                </div>
+                <div class="program-card">
+                    <div class="program-icon">💼</div>
+                    <h3>EMPLOYER ASSISTANCE</h3>
+                    <p>Many employers offer homebuyer benefits. Ask your HR department—you might be leaving money on the table.</p>
+                    <div class="program-amount">Varies</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section section-alt">
+        <div class="container">
+            <div class="section-header">
+                <p class="section-eyebrow">Learn From Others</p>
+                <h2 class="section-title">COMMON FIRST-TIME BUYER MISTAKES</h2>
+                <div class="section-divider"></div>
+            </div>
+            <div class="mistakes-grid">
+                <div class="mistake-card">
+                    <h3>❌ Not Getting Pre-Approved First</h3>
+                    <p>Falling in love with a home you can't afford is heartbreaking. Get pre-approved before you start looking so you know your real budget.</p>
+                </div>
+                <div class="mistake-card">
+                    <h3>❌ Maxing Out Your Budget</h3>
+                    <p>Just because you qualify for $350K doesn't mean you should spend it. Leave room for repairs, furniture, and life's surprises.</p>
+                </div>
+                <div class="mistake-card">
+                    <h3>❌ Skipping the Home Inspection</h3>
+                    <p>A $400 inspection can save you $40,000 in hidden problems. Never waive this contingency, no matter how competitive the market.</p>
+                </div>
+                <div class="mistake-card">
+                    <h3>❌ Forgetting Closing Costs</h3>
+                    <p>Budget 2-5% of purchase price for closing costs beyond your down payment. These include lender fees, title insurance, prepaid taxes, and more.</p>
+                </div>
+                <div class="mistake-card">
+                    <h3>❌ Making Big Purchases Before Closing</h3>
+                    <p>Don't buy a car, open credit cards, or make large purchases after pre-approval. Lenders check your credit again before closing.</p>
+                </div>
+                <div class="mistake-card">
+                    <h3>❌ Going It Alone</h3>
+                    <p>A buyer's agent costs you nothing (the seller pays) and protects your interests. Their expertise saves you money and stress.</p>
+                </div>
+                <div class="mistake-card">
+                    <h3>❌ Ignoring the Neighborhood</h3>
+                    <p>Visit at different times of day. Check commute times during rush hour. Research schools even if you don't have kids—it affects resale.</p>
+                </div>
+                <div class="mistake-card">
+                    <h3>❌ Letting Emotions Take Over</h3>
+                    <p>Bidding wars and FOMO lead to regret. Trust the process, stay within budget, and know there will always be another house.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="faq">
+        <div class="container">
+            <div class="section-header">
+                <p class="section-eyebrow">Got Questions?</p>
+                <h2 class="section-title">FIRST-TIME BUYER FAQ</h2>
+                <div class="section-divider"></div>
+            </div>
+            <div class="faq-list">
+                <div class="faq-item">
+                    <div class="faq-question">How much do I need for a down payment?</div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">It depends on your loan type. Conventional loans require as little as 3%, FHA requires 3.5%, while VA and USDA loans offer 0% down options. In the Columbia market, buyers put down an average of 6-10%, but with assistance programs, you may need even less cash upfront.</div>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">What credit score do I need to buy a home?</div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">Most conventional lenders want 620+, while FHA accepts scores as low as 580 (or 500 with 10% down). VA loans are flexible and focus more on your overall financial picture. If your score needs work, I can recommend credit counseling services that can help you improve quickly.</div>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">How long does it take to buy a house?</div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">From first search to closing keys, expect 2-4 months. Once you're under contract, closing typically takes 30-45 days. Getting pre-approved first speeds everything up significantly.</div>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">What are closing costs and how much are they?</div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">Closing costs include lender fees, title insurance, appraisal, attorney fees, prepaid taxes and insurance. Budget 2-5% of purchase price. On a $250K home, that's $5,000-$12,500. Sometimes sellers will contribute toward closing costs as part of negotiations.</div>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">Do I really need a buyer's agent?</div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">Yes! A buyer's agent represents YOUR interests, not the seller's. They help you find homes, negotiate price and terms, coordinate inspections, and guide you through closing—all at no cost to you (the seller pays the commission).</div>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">What's the difference between pre-qualified and pre-approved?</div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">Pre-qualification is a quick estimate based on self-reported info. Pre-approval involves a full credit check and documentation review, resulting in a commitment letter from the lender. Sellers take pre-approval seriously; pre-qualification, not so much.</div>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">Can I buy a house with student loans?</div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">Absolutely. Lenders look at your debt-to-income ratio, not just the presence of debt. Income-based repayment plans can lower your monthly obligation, improving your ratio. Many first-time buyers have student loans and still qualify for great mortgages.</div>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">What if I find something wrong with the house after buying?</div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">This is why inspections matter. For issues discovered after closing, check if they were disclosed (sellers must disclose known defects). Some problems may be covered by your home warranty. For undisclosed defects, you may have legal recourse, though prevention through thorough inspection is best.</div>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">Should I buy a new construction or existing home?</div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">Both have pros and cons. New construction offers modern features, warranties, and customization but often costs more and has HOA fees. Existing homes may offer more value per square foot, established neighborhoods, and mature landscaping. I can help you weigh options based on your priorities.</div>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">What's an earnest money deposit?</div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">Earnest money (typically 1-2% of purchase price) shows the seller you're serious. It's held in escrow and applied toward your down payment at closing. If you back out without a valid contingency, you may forfeit this deposit—another reason to work with an experienced agent who protects your interests.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="lead-section" id="contact">
+        <div class="container">
+            <div class="section-header">
+                <p class="section-eyebrow">Let's Get Started</p>
+                <h2 class="section-title">READY TO BUY YOUR FIRST HOME?</h2>
+                <div class="section-divider"></div>
+            </div>
+            <form class="lead-form" id="buyerForm">
+                <input type="text" name="name" placeholder="Full Name" required>
+                <input type="email" name="email" placeholder="Email Address" required>
+                <input type="tel" name="phone" placeholder="Phone Number" required>
+                <select name="timeline" required>
+                    <option value="">When are you looking to buy?</option>
+                    <option value="immediately">As soon as possible</option>
+                    <option value="1-3months">1-3 months</option>
+                    <option value="3-6months">3-6 months</option>
+                    <option value="6-12months">6-12 months</option>
+                    <option value="justlooking">Just starting to look</option>
+                </select>
+                <select name="preapproval" required>
+                    <option value="">Are you pre-approved?</option>
+                    <option value="yes">Yes, I'm pre-approved</option>
+                    <option value="inprocess">In process</option>
+                    <option value="no">No, need help with this</option>
+                </select>
+                <input type="text" name="budget" placeholder="Budget Range (e.g., $200K-$275K)">
+                <button type="submit" class="btn-submit">Start My Home Search</button>
+            </form>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div>
+                    <div class="footer-brand">PATRICK GODWIN</div>
+                    <p class="footer-tagline">The Standard for South Carolina Real Estate. 20 years of trusted expertise in the Midlands.</p>
+                </div>
+                <div>
+                    <h4 class="footer-heading">Quick Links</h4>
+                    <div class="footer-links">
+                        <a href="index.html#listings">Search Homes</a>
+                        <a href="index.html#statement">Sell Your Home</a>
+                        <a href="index.html#communities">Communities</a>
+                        <a href="military-pcs.html">VA/Military</a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="footer-heading">Resources</h4>
+                    <div class="footer-links">
+                        <a href="mortgage-calculator.html">Mortgage Calculator</a>
+                        <a href="first-time-buyers.html">First-Time Buyers</a>
+                        <a href="market-report.html">Market Report</a>
+                        <a href="home-value.html">Home Value</a>
+                    </div>
+                </div>
+                <div class="footer-contact">
+                    <h4 class="footer-heading">Contact</h4>
+                    <p><a href="tel:8034132887">(803) 413-2887</a></p>
+                    <p><a href="mailto:patrickgodwin5@gmail.com">patrickgodwin5@gmail.com</a></p>
+                    <p><a href="https://buyingsc.com">BuyingSC.com</a></p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p class="footer-copyright">© 2026 Patrick Godwin. All Rights Reserved.</p>
+                <p class="footer-disclaimer">Patrick Godwin, REALTOR® | Real Broker, LLC</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Navbar scroll
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            navbar.classList.toggle('scrolled', window.scrollY > 50);
+        });
+
+        // Mobile nav
+        function toggleMobileNav() {
+            document.getElementById('mobileNav').classList.toggle('active');
+        }
+
+        // FAQ accordion
+        document.querySelectorAll('.faq-question').forEach(q => {
+            q.addEventListener('click', () => {
+                q.parentElement.classList.toggle('active');
+            });
+        });
+
+        // Form submission
+        document.getElementById('buyerForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const formData = new FormData(this);
+            const data = Object.fromEntries(formData.entries());
+            data.timestamp = new Date().toISOString();
+            data.source = 'first-time-buyers';
+            console.log('First-time buyer lead:', data);
+            alert('Thank you! Patrick will contact you within 24 hours to help you start your home search.');
+            this.reset();
+        });
+    </script>
+
+</body>
+</html>

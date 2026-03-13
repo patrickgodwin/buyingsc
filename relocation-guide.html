@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relocating to South Carolina | Patrick Godwin - BuyingSC.com</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --black: #0a0a0a;
+            --white: #ffffff;
+            --off-white: #f8f7f5;
+            --light-gray: #eeece9;
+            --gray: #888888;
+        }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Inter', sans-serif; background: var(--white); color: var(--black); line-height: 1.6; }
+        h1, h2, h3, h4 { font-family: 'Bebas Neue', sans-serif; font-weight: 400; letter-spacing: 0.05em; }
+        a { text-decoration: none; color: inherit; transition: all 0.3s ease; }
+        .container { max-width: 1400px; margin: 0 auto; padding: 0 40px; }
+
+        /* Navigation */
+        .nav {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+            padding: 25px 50px; display: flex; justify-content: space-between; align-items: center;
+            transition: all 0.4s ease; background: transparent;
+        }
+        .nav.scrolled { background: var(--white); box-shadow: 0 2px 20px rgba(0,0,0,0.08); }
+        .nav.scrolled .nav-logo, .nav.scrolled .nav-links a { color: var(--black); }
+        .nav.scrolled .nav-mobile-toggle span { background: var(--black); }
+        .nav-logo { font-family: 'Bebas Neue', sans-serif; font-size: 28px; letter-spacing: 0.15em; color: var(--white); }
+        .nav-links { display: flex; align-items: center; gap: 40px; }
+        .nav-links a { font-size: 13px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--white); position: relative; }
+        .nav-links a::after { content: ''; position: absolute; bottom: -5px; left: 0; width: 0; height: 2px; background: currentColor; transition: width 0.3s ease; }
+        .nav-links a:hover::after { width: 100%; }
+        .nav-cta { background: var(--white); color: var(--black); padding: 14px 28px; font-size: 12px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; border: 2px solid var(--white); cursor: pointer; transition: all 0.3s ease; }
+        .nav.scrolled .nav-cta { background: var(--black); color: var(--white); border-color: var(--black); }
+        .nav-cta:hover { background: transparent; color: var(--white); }
+        .nav.scrolled .nav-cta:hover { background: transparent; color: var(--black); }
+        .nav-mobile-toggle { display: none; flex-direction: column; gap: 6px; cursor: pointer; }
+        .nav-mobile-toggle span { width: 30px; height: 2px; background: var(--white); transition: all 0.3s ease; }
+
+        /* Dropdown */
+        .nav-dropdown { position: relative; }
+        .nav-dropdown-content { display: none; position: absolute; top: 100%; left: 0; background: var(--white); min-width: 220px; box-shadow: 0 10px 40px rgba(0,0,0,0.1); border: 1px solid var(--light-gray); z-index: 1001; }
+        .nav-dropdown:hover .nav-dropdown-content { display: block; }
+        .nav-dropdown-content a { display: block; padding: 15px 20px; font-size: 13px; color: var(--black) !important; border-bottom: 1px solid var(--light-gray); }
+        .nav-dropdown-content a:last-child { border-bottom: none; }
+        .nav-dropdown-content a:hover { background: var(--off-white); }
+
+        /* Hero */
+        .hero {
+            min-height: 100vh; display: flex; align-items: center; justify-content: center; text-align: center;
+            position: relative; overflow: hidden;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.65)), url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1920&q=80') center/cover;
+        }
+        .hero-content { position: relative; z-index: 10; max-width: 1000px; padding: 0 20px; }
+        .hero h1 { font-size: clamp(48px, 9vw, 100px); color: var(--white); line-height: 0.95; margin-bottom: 30px; }
+        .hero p { font-size: 20px; color: rgba(255,255,255,0.8); max-width: 700px; margin: 0 auto 40px; }
+        .hero-buttons { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; }
+        .btn-primary { display: inline-block; padding: 18px 45px; background: var(--white); color: var(--black); font-size: 14px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; border: 2px solid var(--white); cursor: pointer; transition: all 0.3s ease; }
+        .btn-primary:hover { background: transparent; color: var(--white); }
+        .btn-secondary { display: inline-block; padding: 18px 45px; background: transparent; color: var(--white); font-size: 14px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; border: 2px solid rgba(255,255,255,0.6); cursor: pointer; transition: all 0.3s ease; }
+        .btn-secondary:hover { background: var(--white); color: var(--black); }
+
+        /* Section Styles */
+        .section { padding: 100px 0; }
+        .section-alt { background: var(--off-white); }
+        .section-header { text-align: center; margin-bottom: 60px; }
+        .section-eyebrow { font-size: 12px; font-weight: 600; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gray); margin-bottom: 15px; }
+        .section-title { font-size: clamp(36px, 5vw, 56px); color: var(--black); }
+        .section-divider { width: 50px; height: 2px; background: var(--black); margin: 20px auto 0; }
+
+        /* Why SC */
+        .why-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+        .why-card { background: var(--white); padding: 40px; border: 1px solid var(--light-gray); text-align: center; transition: all 0.3s ease; }
+        .why-card:hover { border-color: var(--black); transform: translateY(-5px); box-shadow: 0 15px 50px rgba(0,0,0,0.08); }
+        .why-icon { font-size: 48px; margin-bottom: 20px; }
+        .why-card h3 { font-size: 24px; margin-bottom: 15px; }
+        .why-card p { font-size: 15px; color: var(--gray); line-height: 1.7; }
+
+        /* Neighborhoods */
+        .neighborhoods-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 25px; }
+        .neighborhood-card { position: relative; height: 280px; overflow: hidden; cursor: pointer; }
+        .neighborhood-card img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+        .neighborhood-card:hover img { transform: scale(1.1); }
+        .neighborhood-overlay { position: absolute; inset: 0; background: rgba(0,0,0,0.5); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px; text-align: center; transition: background 0.3s ease; }
+        .neighborhood-card:hover .neighborhood-overlay { background: rgba(0,0,0,0.75); }
+        .neighborhood-card h3 { color: var(--white); font-size: 28px; margin-bottom: 10px; }
+        .neighborhood-card p { color: rgba(255,255,255,0.8); font-size: 13px; line-height: 1.6; }
+
+        /* Schools */
+        .schools-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+        .schools-image { height: 450px; background: url('https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=800&q=80') center/cover; }
+        .schools-content h2 { font-size: 48px; margin-bottom: 25px; }
+        .schools-content p { font-size: 16px; color: var(--gray); line-height: 1.8; margin-bottom: 25px; }
+        .school-list { list-style: none; }
+        .school-list li { padding: 15px 0; border-bottom: 1px solid var(--light-gray); display: flex; justify-content: space-between; align-items: center; }
+        .school-list li:last-child { border-bottom: none; }
+        .school-name { font-weight: 600; }
+        .school-rating { background: var(--black); color: var(--white); padding: 5px 12px; font-size: 12px; font-weight: 700; }
+
+        /* Cost Comparison */
+        .cost-table { width: 100%; max-width: 900px; margin: 0 auto; border-collapse: collapse; background: var(--white); }
+        .cost-table th, .cost-table td { padding: 20px 25px; text-align: left; border-bottom: 1px solid var(--light-gray); }
+        .cost-table th { font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gray); background: var(--off-white); }
+        .cost-table td { font-size: 15px; }
+        .cost-table td:first-child { font-weight: 600; }
+        .cost-savings { color: #2e7d32; font-weight: 600; }
+        .cost-note { text-align: center; margin-top: 20px; font-size: 13px; color: var(--gray); }
+
+        /* Things to Do */
+        .things-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+        .thing-card { position: relative; height: 250px; overflow: hidden; }
+        .thing-card img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease; }
+        .thing-card:hover img { transform: scale(1.05); }
+        .thing-overlay { position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(transparent, rgba(0,0,0,0.8)); padding: 20px; }
+        .thing-card h3 { color: var(--white); font-size: 18px; margin-bottom: 5px; }
+        .thing-card p { color: rgba(255,255,255,0.7); font-size: 13px; }
+
+        /* Timeline */
+        .timeline { max-width: 800px; margin: 0 auto; }
+        .timeline-item { display: flex; gap: 30px; margin-bottom: 40px; position: relative; }
+        .timeline-marker { width: 60px; height: 60px; background: var(--black); color: var(--white); font-family: 'Bebas Neue', sans-serif; font-size: 24px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+        .timeline-content h3 { font-size: 24px; margin-bottom: 10px; }
+        .timeline-content p { font-size: 15px; color: var(--gray); line-height: 1.7; }
+        .timeline-item::after { content: ''; position: absolute; left: 30px; top: 60px; bottom: -40px; width: 2px; background: var(--light-gray); }
+        .timeline-item:last-child::after { display: none; }
+
+        /* Lead Form */
+        .lead-section { padding: 100px 0; background: var(--black); }
+        .lead-section .section-title { color: var(--white); }
+        .lead-section .section-eyebrow { color: rgba(255,255,255,0.5); }
+        .lead-section .section-divider { background: var(--white); }
+        .lead-form { max-width: 600px; margin: 0 auto; }
+        .lead-form input, .lead-form select, .lead-form textarea { width: 100%; padding: 18px 20px; font-size: 16px; border: none; margin-bottom: 15px; font-family: 'Inter', sans-serif; }
+        .lead-form textarea { min-height: 100px; resize: vertical; }
+        .lead-form input:focus, .lead-form select:focus, .lead-form textarea:focus { outline: 2px solid var(--white); }
+        .btn-submit { display: inline-block; width: 100%; padding: 18px 45px; background: var(--white); color: var(--black); font-size: 14px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; border: none; cursor: pointer; transition: all 0.3s ease; }
+        .btn-submit:hover { background: var(--off-white); }
+
+        /* Footer */
+        .footer { background: var(--black); padding: 80px 0 40px; }
+        .footer-content { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 60px; margin-bottom: 60px; }
+        .footer-brand { font-family: 'Bebas Neue', sans-serif; font-size: 32px; letter-spacing: 0.1em; color: var(--white); margin-bottom: 20px; }
+        .footer-tagline { font-size: 14px; color: rgba(255,255,255,0.5); line-height: 1.7; }
+        .footer-heading { font-family: 'Bebas Neue', sans-serif; font-size: 16px; color: rgba(255,255,255,0.4); letter-spacing: 0.2em; margin-bottom: 25px; }
+        .footer-links a { display: block; font-size: 14px; color: rgba(255,255,255,0.6); margin-bottom: 12px; }
+        .footer-links a:hover { color: var(--white); }
+        .footer-contact p { font-size: 14px; color: rgba(255,255,255,0.6); margin-bottom: 10px; }
+        .footer-contact a { color: rgba(255,255,255,0.8); }
+        .footer-contact a:hover { color: var(--white); }
+        .footer-bottom { border-top: 1px solid rgba(255,255,255,0.08); padding-top: 30px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 20px; }
+        .footer-copyright { font-size: 13px; color: rgba(255,255,255,0.35); }
+        .footer-disclaimer { font-size: 12px; color: rgba(255,255,255,0.25); }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .why-grid { grid-template-columns: 1fr; }
+            .neighborhoods-grid { grid-template-columns: repeat(2, 1fr); }
+            .schools-grid { grid-template-columns: 1fr; }
+            .schools-image { height: 300px; }
+            .things-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 992px) {
+            .nav-links { display: none; }
+            .nav-mobile-toggle { display: flex; }
+            .footer-content { grid-template-columns: 1fr 1fr; }
+        }
+        @media (max-width: 768px) {
+            .nav { padding: 20px; }
+            .hero-buttons { flex-direction: column; align-items: center; }
+            .btn-primary, .btn-secondary { width: 100%; max-width: 300px; text-align: center; }
+            .neighborhoods-grid { grid-template-columns: 1fr; }
+            .things-grid { grid-template-columns: 1fr; }
+            .timeline-item { flex-direction: column; gap: 15px; }
+            .timeline-item::after { display: none; }
+            .footer-content { grid-template-columns: 1fr; gap: 40px; }
+            .footer-bottom { flex-direction: column; text-align: center; }
+            .container { padding: 0 20px; }
+        }
+
+        /* Mobile Nav */
+        .mobile-nav { display: none; position: fixed; top: 80px; left: 0; right: 0; background: var(--white); padding: 30px; border-bottom: 1px solid var(--light-gray); z-index: 999; }
+        .mobile-nav.active { display: block; }
+        .mobile-nav a { display: block; padding: 15px 0; font-size: 14px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; border-bottom: 1px solid var(--light-gray); color: var(--black); }
+    </style>
+</head>
+<body>
+
+    <nav class="nav" id="navbar">
+        <a href="index.html" class="nav-logo">PATRICK GODWIN</a>
+        <div class="nav-links">
+            <a href="index.html#listings">Buy</a>
+            <a href="index.html#statement">Sell</a>
+            <a href="index.html#communities">Communities</a>
+            <a href="military-pcs.html">Military/VA</a>
+            <div class="nav-dropdown">
+                <a href="#">Resources ▾</a>
+                <div class="nav-dropdown-content">
+                    <a href="mortgage-calculator.html">Mortgage Calculator</a>
+                    <a href="first-time-buyers.html">First-Time Buyers</a>
+                    <a href="seller-guide.html">Seller Guide</a>
+                    <a href="relocation-guide.html">Relocation Guide</a>
+                    <a href="home-value.html">Home Value</a>
+                    <a href="market-report.html">Market Report</a>
+                </div>
+            </div>
+            <a href="index.html#contact" class="nav-cta">Contact</a>
+        </div>
+        <div class="nav-mobile-toggle" onclick="toggleMobileNav()">
+            <span></span><span></span><span></span>
+        </div>
+    </nav>
+
+    <div class="mobile-nav" id="mobileNav">
+        <a href="index.html#listings">Buy</a>
+        <a href="index.html#statement">Sell</a>
+        <a href="index.html#communities">Communities</a>
+        <a href="military-pcs.html">Military/VA</a>
+        <a href="mortgage-calculator.html">Mortgage Calculator</a>
+        <a href="first-time-buyers.html">First-Time Buyers</a>
+        <a href="seller-guide.html">Seller Guide</a>
+        <a href="relocation-guide.html">Relocation Guide</a>
+        <a href="home-value.html">Home Value</a>
+        <a href="market-report.html">Market Report</a>
+        <a href="index.html#contact">Contact</a>
+    </div>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>RELOCATING TO<br>SOUTH CAROLINA?</h1>
+            <p>Welcome to the Palmetto State. Affordable living, no state income tax on retirement, world-class weather, and southern hospitality await. Let me help you find your place.</p>
+            <div class="hero-buttons">
+                <a href="#contact" class="btn-primary">Start Your Search</a>
+                <a href="#why-sc" class="btn-secondary">Why South Carolina?</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="section section-alt" id="why-sc">
+        <div class="container">
+            <div class="section-header">
+                <p class="section-eyebrow">The Palmetto State</p>
+                <h2 class="section-title">WHY CHOOSE SOUTH CAROLINA?</h2>
+                <div class="section-divider"></div>
+            </div>
+            <div class="why-grid">
+                <div class="why-card">
+                    <div class="why-icon">💰</div>
+                    <h3>TAX ADVANTAGES</h3>
+                    <p>No state tax on Social Security. No inheritance tax. Property taxes among the lowest in the nation. SC is one of the most tax-friendly states for retirees.</p>
+                </div>
+                <div class="why-card">
+                    <div class="why-icon">🏠</div>
+                    <h3>AFFORDABLE LIVING</h3>
+                    <p>Cost of living 8% below the national average. Median home prices well below coastal states. Your dollar stretches further here—without sacrificing quality of life.</p>
+                </div>
+                <div class="why-card">
+                    <div class="why-icon">☀️</div>
+                    <h3>PERFECT WEATHER</h3>
+                    <p>300+ days of sunshine. Mild winters (average 55°F in January). Four distinct seasons without extreme cold. Golf year-round. Beach trips in March.</p>
+                </div>
+                <div class="why-card">
+                    <div class="why-icon">🏔️</div>
+                    <h3>MOUNTAINS & BEACHES</h3>
+                    <p>From Columbia, you're 2 hours to Charleston's beaches and 2 hours to the Blue Ridge Mountains. Lake Murray is 15 minutes away—50,000 acres of waterfront recreation.</p>
+                </div>
+                <div class="why-card">
+                    <div class="why-icon">💼</div>
+                    <h3>GROWING ECONOMY</h3>
+                    <p>50+ Fortune 500 companies. BMW, Volvo, Boeing manufacturing. Healthcare, tech, and logistics sectors booming. Unemployment consistently below national average.</p>
+                </div>
+                <div class="why-card">
+                    <div class="why-icon">🤝</div>
+                    <h3>SOUTHERN HOSPITALITY</h3>
+                    <p>Neighbors wave. Strangers hold doors. Community matters here. SC consistently ranks as one of the friendliest states in America.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <p class="section-eyebrow">Find Your Place</p>
+                <h2 class="section-title">COLUMBIA AREA NEIGHBORHOODS</h2>
+                <div class="section-divider"></div>
+            </div>
+            <div class="neighborhoods-grid">
+                <div class="neighborhood-card">
+                    <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=600&q=80" alt="Chapin">
+                    <div class="neighborhood-overlay">
+                        <h3>CHAPIN</h3>
+                        <p>Lake Murray access, top schools, small-town charm. 20 minutes to downtown Columbia. Median home: $385K.</p>
+                    </div>
+                </div>
+                <div class="neighborhood-card">
+                    <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=600&q=80" alt="Lexington">
+                    <div class="neighborhood-overlay">
+                        <h3>LEXINGTON</h3>
+                        <p>Family-friendly suburb with excellent schools. Shopping, dining, and easy interstate access. Median home: $295K.</p>
+                    </div>
+                </div>
+                <div class="neighborhood-card">
+                    <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=600&q=80" alt="Lake Murray">
+                    <div class="neighborhood-overlay">
+                        <h3>LAKE MURRAY</h3>
+                        <p>Waterfront living at its finest. Boat docks, marinas, and stunning sunsets. Median home: $450K-$800K+.</p>
+                    </div>
+                </div>
+                <div class="neighborhood-card">
+                    <img src="https://images.unsplash.com/photo-1449824913935-59a10b8d2000?w=600&q=80" alt="Downtown Columbia">
+                    <div class="neighborhood-overlay">
+                        <h3>DOWNTOWN COLUMBIA</h3>
+                        <p>Urban living with culture, dining, and nightlife. University of SC campus. Historic architecture. Median home: $275K.</p>
+                    </div>
+                </div>
+                <div class="neighborhood-card">
+                    <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=600&q=80" alt="Forest Acres">
+                    <div class="neighborhood-overlay">
+                        <h3>FOREST ACRES</h3>
+                        <p>Established neighborhood with mature trees. Near shopping and healthcare. Median home: $320K.</p>
+                    </div>
+                </div>
+                <div class="neighborhood-card">
+                    <img src="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=600&q=80" alt="Blythewood">
+                    <div class="neighborhood-overlay">
+                        <h3>BLYTHEWOOD</h3>
+                        <p>Newer developments, great schools, master-planned communities. Growing fast. Median home: $350K.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section section-alt">
+        <div class="container">
+            <div class="schools-grid">
+                <div class="schools-image"></div>
+                <div class="schools-content">
+                    <h2>TOP-RATED SCHOOLS</h2>
+                    <p>The Columbia area offers excellent public and private school options. Lexington County schools consistently rank among South Carolina's best.</p>
+                    <ul class="school-list">
+                        <li>
+                            <span class="school-name">Lexington School District One</span>
+                            <span class="school-rating">A Rated</span>
+                        </li>
+                        <li>
+                            <span class="school-name">Chapin High School</span>
+                            <span class="school-rating">Top 10 in SC</span>
+                        </li>
+                        <li>
+                            <span class="school-name">Dutch Fork High School</span>
+                            <span class="school-rating">Blue Ribbon</span>
+                        </li>
+                        <li>
+                            <span class="school-name">River Bluff High School</span>
+                            <span class="school-rating">A Rated</span>
+                        </li>
+                        <li>
+                            <span class="school-name">Heathwood Hall (Private)</span>
+                            <span class="school-rating">Top Private</span>
+                        </li>
+                        <li>
+                            <span class="school-name">Hammond School (Private)</span>
+                            <span class="school-rating">Top Private</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <p class="section-eyebrow">Your Money Goes Further</p>
+                <h2 class="section-title">COST OF LIVING COMPARISON</h2>
+                <div class="section-divider"></div>
+            </div>
+            <table class="cost-table">
+                <thead>
+                    <tr>
+                        <th>Category</th>
+                        <th>Columbia, SC</th>
+                        <th>US Average</th>
+                        <th>You Save</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Overall Cost of Living</td>
+                        <td>92</td>
+                        <td>100</td>
+                        <td class="cost-savings">8%</td>
+                    </tr>
+                    <tr>
+                        <td>Housing</td>
+                        <td>79</td>
+                        <td>100</td>
+                        <td class="cost-savings">21%</td>
+                    </tr>
+                    <tr>
+                        <td>Groceries</td>
+                        <td>96</td>
+                        <td>100</td>
+                        <td class="cost-savings">4%</td>
+                    </tr>
+                    <tr>
+                        <td>Utilities</td>
+                        <td>103</td>
+                        <td>100</td>
+                        <td>-3%</td>
+                    </tr>
+                    <tr>
+                        <td>Transportation</td>
+                        <td>89</td>
+                        <td>100</td>
+                        <td class="cost-savings">11%</td>
+                    </tr>
+                    <tr>
+                        <td>Healthcare</td>
+                        <td>98</td>
+                        <td>100</td>
+                        <td class="cost-savings">2%</td>
+                    </tr>
+                </tbody>
+            </table>
+            <p class="cost-note">*Index: 100 = US Average. Data from Bureau of Economic Analysis, 2024.</p>
+        </div>
+    </section>
+
+    <section class="section section-alt">
+        <div class="container">
+            <div class="section-header">
+                <p class="section-eyebrow">Life Here</p>
+                <h2 class="section-title">THINGS TO DO</h2>
+                <div class="section-divider"></div>
+            </div>
+            <div class="things-grid">
+                <div class="thing-card">
+                    <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400&q=80" alt="Lake Murray">
+                    <div class="thing-overlay">
+                        <h3>LAKE MURRAY</h3>
+                        <p>Boating, fishing, kayaking</p>
+                    </div>
+                </div>
+                <div class="thing-card">
+                    <img src="https://images.unsplash.com/photo-1587174486073-ae5e5cff23aa?w=400&q=80" alt="Golf">
+                    <div class="thing-overlay">
+                        <h3>WORLD-CLASS GOLF</h3>
+                        <p>50+ courses nearby</p>
+                    </div>
+                </div>
+                <div class="thing-card">
+                    <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=400&q=80" alt="Dining">
+                    <div class="thing-overlay">
+                        <h3>SOUTHERN CUISINE</h3>
+                        <p>Farm-to-table dining</p>
+                    </div>
+                </div>
+                <div class="thing-card">
+                    <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=400&q=80" alt="Outdoors">
+                    <div class="thing-overlay">
+                        <h3>OUTDOOR RECREATION</h3>
+                        <p>Hiking, biking, trails</p>
+                    </div>
+                </div>
+                <div class="thing-card">
+                    <img src="https://images.unsplash.com/photo-1459749411175-04bf5292ceea?w=400&q=80" alt="Arts">
+                    <div class="thing-overlay">
+                        <h3>ARTS & CULTURE</h3>
+                        <p>Museums, theaters, galleries</p>
+                    </div>
+                </div>
+                <div class="thing-card">
+                    <img src="https://images.unsplash.com/photo-1587280501635-68a0e82cd5ff?w=400&q=80" alt="Markets">
+                    <div class="thing-overlay">
+                        <h3>FARMERS MARKETS</h3>
+                        <p>Local produce year-round</p>
+                    </div>
+                </div>
+                <div class="thing-card">
+                    <img src="https://images.unsplash.com/photo-1566737236500-c8ac43014a67?w=400&q=80" alt="Nightlife">
+                    <div class="thing-overlay">
+                        <h3>FIVE POINTS</h3>
+                        <p>Dining, nightlife, shopping</p>
+                    </div>
+                </div>
+                <div class="thing-card">
+                    <img src="https://images.unsplash.com/photo-1517649763962-0c623066013b?w=400&q=80" alt="Sports">
+                    <div class="thing-overlay">
+                        <h3>GAMECOCK SPORTS</h3>
+                        <p>SEC athletics & tailgating</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <p class="section-eyebrow">Your Roadmap</p>
+                <h2 class="section-title">RELOCATION TIMELINE</h2>
+                <div class="section-divider"></div>
+            </div>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-marker">1</div>
+                    <div class="timeline-content">
+                        <h3>3-6 MONTHS OUT: RESEARCH & CONNECT</h3>
+                        <p>Start exploring neighborhoods online. Connect with me to discuss your priorities—I'll send you listings and market updates to get you familiar with the area.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-marker">2</div>
+                    <div class="timeline-content">
+                        <h3>2-3 MONTHS OUT: GET PRE-APPROVED</h3>
+                        <p>Work with a lender to get pre-approved. This tells you exactly what you can afford and makes your offer competitive when you find the right home.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-marker">3</div>
+                    <div class="timeline-content">
+                        <h3>6-8 WEEKS OUT: VISIT & TOUR</h3>
+                        <p>Plan a trip to Columbia. I'll arrange tours of your top neighborhoods and homes. We'll explore the area, check commute times, and get a feel for the community.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-marker">4</div>
+                    <div class="timeline-content">
+                        <h3>4-6 WEEKS OUT: MAKE AN OFFER</h3>
+                        <p>Found your home? I'll write a competitive offer and negotiate on your behalf. We can handle much of this remotely if you've already returned home.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-marker">5</div>
+                    <div class="timeline-content">
+                        <h3>30-45 DAYS: CLOSE & MOVE</h3>
+                        <p>Inspection, appraisal, final loan approval, and closing. I'll coordinate with movers, utilities, and help you set up your new life in South Carolina.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="lead-section" id="contact">
+        <div class="container">
+            <div class="section-header">
+                <p class="section-eyebrow">Let's Connect</p>
+                <h2 class="section-title">START YOUR RELOCATION</h2>
+                <div class="section-divider"></div>
+            </div>
+            <form class="lead-form" id="relocForm">
+                <input type="text" name="name" placeholder="Full Name" required>
+                <input type="email" name="email" placeholder="Email Address" required>
+                <input type="tel" name="phone" placeholder="Phone Number" required>
+                <input type="text" name="currentLocation" placeholder="Where are you moving from?">
+                <select name="timeline" required>
+                    <option value="">When are you planning to move?</option>
+                    <option value="1-3months">1-3 months</option>
+                    <option value="3-6months">3-6 months</option>
+                    <option value="6-12months">6-12 months</option>
+                    <option value="1year+">1+ year</option>
+                    <option value="justexploring">Just exploring options</option>
+                </select>
+                <textarea name="message" placeholder="Tell me about what you're looking for (neighborhood preferences, must-haves, questions)..."></textarea>
+                <button type="submit" class="btn-submit">Send Message</button>
+            </form>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div>
+                    <div class="footer-brand">PATRICK GODWIN</div>
+                    <p class="footer-tagline">The Standard for South Carolina Real Estate. 20 years of trusted expertise in the Midlands.</p>
+                </div>
+                <div>
+                    <h4 class="footer-heading">Quick Links</h4>
+                    <div class="footer-links">
+                        <a href="index.html#listings">Search Homes</a>
+                        <a href="index.html#statement">Sell Your Home</a>
+                        <a href="index.html#communities">Communities</a>
+                        <a href="military-pcs.html">VA/Military</a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="footer-heading">Resources</h4>
+                    <div class="footer-links">
+                        <a href="mortgage-calculator.html">Mortgage Calculator</a>
+                        <a href="first-time-buyers.html">First-Time Buyers</a>
+                        <a href="market-report.html">Market Report</a>
+                        <a href="home-value.html">Home Value</a>
+                    </div>
+                </div>
+                <div class="footer-contact">
+                    <h4 class="footer-heading">Contact</h4>
+                    <p><a href="tel:8034132887">(803) 413-2887</a></p>
+                    <p><a href="mailto:patrickgodwin5@gmail.com">patrickgodwin5@gmail.com</a></p>
+                    <p><a href="https://buyingsc.com">BuyingSC.com</a></p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p class="footer-copyright">© 2026 Patrick Godwin. All Rights Reserved.</p>
+                <p class="footer-disclaimer">Patrick Godwin, REALTOR® | Real Broker, LLC</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Navbar scroll
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            navbar.classList.toggle('scrolled', window.scrollY > 50);
+        });
+
+        // Mobile nav
+        function toggleMobileNav() {
+            document.getElementById('mobileNav').classList.toggle('active');
+        }
+
+        // Form submission
+        document.getElementById('relocForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const formData = new FormData(this);
+            const data = Object.fromEntries(formData.entries());
+            data.timestamp = new Date().toISOString();
+            data.source = 'relocation-guide';
+            console.log('Relocation lead:', data);
+            alert('Thank you! Patrick will contact you within 24 hours to help plan your move to South Carolina.');
+            this.reset();
+        });
+    </script>
+
+</body>
+</html>
