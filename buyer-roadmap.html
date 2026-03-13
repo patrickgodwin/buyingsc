@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buyer's Roadmap | Patrick Godwin | BuyingSC</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --black: #0a0a0a;
+            --white: #ffffff;
+            --off-white: #f8f7f5;
+            --light-gray: #eeece9;
+            --gray: #888888;
+            --green: #22c55e;
+            --red: #ef4444;
+        }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Inter', sans-serif; background: var(--white); color: var(--black); line-height: 1.6; }
+        h1, h2, h3, h4 { font-family: 'Bebas Neue', sans-serif; font-weight: 400; letter-spacing: 0.05em; }
+        a { text-decoration: none; color: inherit; }
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 40px; }
+
+        /* Nav */
+        .nav { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; padding: 25px 50px; display: flex; justify-content: space-between; align-items: center; background: var(--white); box-shadow: 0 2px 20px rgba(0,0,0,0.08); }
+        .nav-logo { font-family: 'Bebas Neue', sans-serif; font-size: 28px; letter-spacing: 0.15em; color: var(--black); }
+        .nav-links { display: flex; align-items: center; gap: 35px; }
+        .nav-links a { font-size: 13px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--black); }
+        .nav-links a:hover { color: var(--gray); }
+        .nav-mobile-toggle { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+        .nav-mobile-toggle span { width: 25px; height: 2px; background: var(--black); display: block; }
+
+        /* Hero */
+        .hero { padding: 160px 0 80px; background: var(--off-white); text-align: center; }
+        .hero .tag { font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gray); margin-bottom: 20px; }
+        .hero h1 { font-size: 72px; letter-spacing: 0.08em; margin-bottom: 20px; }
+        .hero p { font-size: 19px; color: var(--gray); max-width: 650px; margin: 0 auto; line-height: 1.7; }
+
+        /* Jump Nav */
+        .jump-nav { background: var(--black); padding: 20px 0; position: sticky; top: 80px; z-index: 900; }
+        .jump-nav ul { display: flex; justify-content: center; gap: 40px; list-style: none; flex-wrap: wrap; padding: 0 20px; }
+        .jump-nav ul li a { font-size: 12px; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(255,255,255,0.7); font-weight: 500; }
+        .jump-nav ul li a:hover { color: var(--white); }
+
+        /* Phase Section */
+        .phase-section { padding: 80px 0; }
+        .phase-section:nth-child(even) { background: var(--off-white); }
+        .phase-section:nth-child(odd) { background: var(--white); }
+
+        .phase-header { display: flex; align-items: flex-start; gap: 30px; margin-bottom: 50px; }
+        .phase-number { font-family: 'Bebas Neue', sans-serif; font-size: 100px; line-height: 1; color: var(--light-gray); flex-shrink: 0; }
+        .phase-title-block { padding-top: 15px; }
+        .phase-label { font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gray); margin-bottom: 8px; }
+        .phase-title { font-size: 48px; margin-bottom: 10px; }
+        .phase-timeline { display: inline-block; background: var(--black); color: var(--white); font-size: 12px; letter-spacing: 0.15em; text-transform: uppercase; padding: 6px 16px; border-radius: 2px; }
+
+        /* Steps Grid */
+        .steps-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+        .step-card { background: var(--white); border: 1px solid var(--light-gray); border-radius: 8px; padding: 35px; }
+        .phase-section:nth-child(even) .step-card { background: var(--white); }
+        .step-number { font-family: 'Bebas Neue', sans-serif; font-size: 36px; color: var(--light-gray); margin-bottom: 8px; }
+        .step-title { font-size: 20px; margin-bottom: 12px; }
+        .step-body { font-size: 15px; color: #444; line-height: 1.7; }
+        .step-tip { margin-top: 15px; padding: 12px 15px; background: var(--off-white); border-left: 3px solid var(--black); font-size: 14px; color: var(--gray); }
+        .step-tip strong { color: var(--black); }
+
+        /* Timeline Visual */
+        .timeline-visual { margin: 50px 0; }
+        .timeline-bar { display: flex; align-items: stretch; border-radius: 8px; overflow: hidden; }
+        .tl-phase { flex: 1; padding: 20px 15px; text-align: center; }
+        .tl-phase h4 { font-size: 14px; color: var(--white); margin-bottom: 5px; }
+        .tl-phase p { font-size: 12px; color: rgba(255,255,255,0.75); }
+        .tl-1 { background: #1a1a1a; }
+        .tl-2 { background: #2d2d2d; }
+        .tl-3 { background: #404040; }
+        .tl-4 { background: #555; }
+        .tl-5 { background: #686868; }
+        .tl-6 { background: #7a7a7a; }
+
+        /* Do's and Don'ts */
+        .dos-donts { padding: 100px 0; background: var(--black); color: var(--white); }
+        .dos-donts h2 { font-size: 60px; text-align: center; margin-bottom: 15px; }
+        .dos-donts .subtitle { text-align: center; color: rgba(255,255,255,0.7); font-size: 18px; margin-bottom: 60px; }
+        .dd-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+        .dd-col h3 { font-size: 32px; margin-bottom: 30px; padding-bottom: 15px; border-bottom: 1px solid rgba(255,255,255,0.2); }
+        .dd-col.dos h3 { color: var(--green); }
+        .dd-col.donts h3 { color: var(--red); }
+        .dd-item { display: flex; gap: 15px; margin-bottom: 25px; align-items: flex-start; }
+        .dd-icon { width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 14px; font-weight: 700; margin-top: 2px; }
+        .dos .dd-icon { background: rgba(34,197,94,0.2); color: var(--green); }
+        .donts .dd-icon { background: rgba(239,68,68,0.2); color: var(--red); }
+        .dd-text strong { display: block; margin-bottom: 4px; font-size: 15px; }
+        .dd-text p { font-size: 14px; color: rgba(255,255,255,0.65); line-height: 1.6; }
+
+        /* Closing Cost Section */
+        .closing-costs { padding: 80px 0; background: var(--off-white); }
+        .closing-costs h2 { font-size: 52px; text-align: center; margin-bottom: 15px; }
+        .closing-costs .subtitle { text-align: center; color: var(--gray); margin-bottom: 60px; font-size: 17px; }
+        .cost-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+        .cost-card { background: var(--white); border-radius: 8px; padding: 40px; }
+        .cost-card h3 { font-size: 26px; margin-bottom: 25px; padding-bottom: 15px; border-bottom: 1px solid var(--light-gray); }
+        .cost-item { display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid var(--off-white); font-size: 15px; }
+        .cost-item .cost-name { color: #333; }
+        .cost-item .cost-range { font-weight: 600; color: var(--black); }
+        .cost-total { display: flex; justify-content: space-between; padding: 15px 0 0; font-size: 17px; font-weight: 700; margin-top: 5px; }
+
+        /* CTA */
+        .cta { padding: 100px 0; background: var(--white); text-align: center; }
+        .cta h2 { font-size: 56px; margin-bottom: 20px; }
+        .cta p { font-size: 18px; color: var(--gray); max-width: 600px; margin: 0 auto 40px; }
+        .cta-buttons { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; }
+        .btn { display: inline-block; padding: 18px 50px; background: var(--black); color: var(--white); font-size: 14px; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; border-radius: 4px; }
+        .btn:hover { background: #333; }
+        .btn-outline { background: transparent; border: 2px solid var(--black); color: var(--black); }
+        .btn-outline:hover { background: var(--black); color: var(--white); }
+
+        /* Footer */
+        .footer { padding: 60px 0 30px; background: var(--black); color: var(--white); }
+        .footer-content { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 60px; margin-bottom: 40px; }
+        .footer h4 { font-size: 14px; letter-spacing: 0.15em; margin-bottom: 20px; }
+        .footer p, .footer a { font-size: 14px; color: rgba(255,255,255,0.7); line-height: 1.8; }
+        .footer a:hover { color: var(--white); }
+        .footer-bottom { text-align: center; padding-top: 30px; border-top: 1px solid rgba(255,255,255,0.1); font-size: 12px; color: rgba(255,255,255,0.5); }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .steps-grid { grid-template-columns: 1fr; }
+            .dd-grid { grid-template-columns: 1fr; }
+            .cost-grid { grid-template-columns: 1fr; }
+            .timeline-bar { flex-direction: column; }
+        }
+        @media (max-width: 768px) {
+            .nav { padding: 20px; }
+            .nav-links { display: none; }
+            .nav-mobile-toggle { display: flex; }
+            .hero h1 { font-size: 44px; }
+            .phase-number { font-size: 64px; }
+            .phase-title { font-size: 34px; }
+            .dos-donts h2 { font-size: 40px; }
+            .footer-content { grid-template-columns: 1fr; gap: 40px; }
+            .jump-nav ul { gap: 20px; }
+            .container { padding: 0 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="nav">
+        <a href="index.html" class="nav-logo">PATRICK GODWIN</a>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="mortgage-calculator.html">Calculator</a>
+            <a href="military-pcs.html">Military</a>
+            <a href="first-time-buyers.html">Buyers</a>
+            <a href="seller-guide.html">Sellers</a>
+            <a href="market-report.html">Market</a>
+            <a href="index.html#contact">Contact</a>
+        </div>
+        <div class="nav-mobile-toggle" onclick="toggleMobileNav()">
+            <span></span><span></span><span></span>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="container">
+            <p class="tag">The Complete Guide</p>
+            <h1>YOUR BUYER'S ROADMAP</h1>
+            <p>From your first conversation to handing you the keys — here's exactly what to expect, when to expect it, and what you need to do at every step.</p>
+        </div>
+    </section>
+
+    <nav class="jump-nav">
+        <ul>
+            <li><a href="#phase-1">Pre-Approval</a></li>
+            <li><a href="#phase-2">House Hunt</a></li>
+            <li><a href="#phase-3">Under Contract</a></li>
+            <li><a href="#phase-4">Inspections</a></li>
+            <li><a href="#phase-5">Appraisal & Loan</a></li>
+            <li><a href="#phase-6">Closing</a></li>
+            <li><a href="#dos-donts">Do's & Don'ts</a></li>
+        </ul>
+    </nav>
+
+    <!-- TIMELINE VISUAL -->
+    <div style="padding: 60px 0; background: var(--white);">
+        <div class="container">
+            <h2 style="font-size: 36px; text-align: center; margin-bottom: 30px;">THE HOME BUYING TIMELINE AT A GLANCE</h2>
+            <div class="timeline-bar">
+                <div class="tl-phase tl-1"><h4>PHASE 1</h4><p>Pre-Approval<br>1–3 days</p></div>
+                <div class="tl-phase tl-2"><h4>PHASE 2</h4><p>House Hunt<br>2–8 weeks</p></div>
+                <div class="tl-phase tl-3"><h4>PHASE 3</h4><p>Under Contract<br>Days 1–5</p></div>
+                <div class="tl-phase tl-4"><h4>PHASE 4</h4><p>Inspections<br>Days 1–10</p></div>
+                <div class="tl-phase tl-5"><h4>PHASE 5</h4><p>Appraisal & Loan<br>Days 10–30</p></div>
+                <div class="tl-phase tl-6"><h4>PHASE 6</h4><p>Closing Day<br>Day 30–45</p></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PHASE 1: PRE-APPROVAL -->
+    <section class="phase-section" id="phase-1">
+        <div class="container">
+            <div class="phase-header">
+                <div class="phase-number">01</div>
+                <div class="phase-title-block">
+                    <p class="phase-label">Before You Search</p>
+                    <h2 class="phase-title">GET PRE-APPROVED</h2>
+                    <span class="phase-timeline">Timeline: 1–3 Business Days</span>
+                </div>
+            </div>
+            <div class="steps-grid">
+                <div class="step-card">
+                    <div class="step-number">1.1</div>
+                    <h3 class="step-title">CHOOSE YOUR LENDER</h3>
+                    <p class="step-body">Interview 2–3 lenders before committing. Compare interest rates, loan origination fees, and communication style. For VA loans, use a VA-experienced lender — not all lenders handle VA loans the same way. Ask specifically about their experience with your loan type.</p>
+                    <div class="step-tip"><strong>Patrick's tip:</strong> Local lenders close faster and communicate better than big banks. Ask me for referrals — I work with lenders who treat my clients right.</div>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">1.2</div>
+                    <h3 class="step-title">GATHER YOUR DOCUMENTS</h3>
+                    <p class="step-body">Your lender will need: Last 2 years W-2s and tax returns · Last 2 months pay stubs · Last 2 months bank statements (all pages) · Photo ID · Social Security number · VA Certificate of Eligibility (if applicable) · Employer contact info. Have these ready before you apply — it speeds up everything.</p>
+                    <div class="step-tip"><strong>Pro tip:</strong> Don't pay off collections without asking your lender first. Sometimes it temporarily drops your score.</div>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">1.3</div>
+                    <h3 class="step-title">UNDERSTAND YOUR NUMBERS</h3>
+                    <p class="step-body">Your pre-approval letter will show your maximum loan amount. Your lender will also show your estimated monthly payment, interest rate, and required down payment. Make sure you understand your Debt-to-Income ratio (DTI) — most lenders want this under 43%. Also understand the difference between pre-qualification (soft) and pre-approval (hard pull, more weight).</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">1.4</div>
+                    <h3 class="step-title">PROTECT YOUR CREDIT</h3>
+                    <p class="step-body">Once pre-approved, treat your credit like it's made of glass. Lenders pull credit again right before closing. Between now and closing day: pay every bill on time, keep credit card balances low, open zero new accounts, and make no large purchases. A credit score drop can change your rate — or kill the deal.</p>
+                    <div class="step-tip"><strong>Critical:</strong> No new car loans, no new credit cards, no furniture financing, no co-signing for anyone.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PHASE 2: HOUSE HUNT -->
+    <section class="phase-section" id="phase-2">
+        <div class="container">
+            <div class="phase-header">
+                <div class="phase-number">02</div>
+                <div class="phase-title-block">
+                    <p class="phase-label">The Search</p>
+                    <h2 class="phase-title">FINDING YOUR HOME</h2>
+                    <span class="phase-timeline">Timeline: 2–8 Weeks</span>
+                </div>
+            </div>
+            <div class="steps-grid">
+                <div class="step-card">
+                    <div class="step-number">2.1</div>
+                    <h3 class="step-title">DEFINE YOUR MUST-HAVES</h3>
+                    <p class="step-body">Before we tour a single home, we'll build your priority list together. Separate must-haves from nice-to-haves. Think about: location (commute, schools, neighborhood feel), size (bedrooms, bathrooms, square footage), condition (move-in ready vs. project), and features (yard, garage, one-story). Staying focused saves time and prevents getting swept up in a home that doesn't serve you.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">2.2</div>
+                    <h3 class="step-title">SET UP YOUR SEARCH</h3>
+                    <p class="step-body">I'll set you up with MLS alerts so you see new listings the moment they hit the market — often before Zillow gets them. In a competitive market, speed matters. If you see something that interests you, text me immediately. Waiting 24 hours in this market can mean losing a house.</p>
+                    <div class="step-tip"><strong>Note:</strong> Zillow is often 24–48 hours behind the MLS. I'll make sure you see listings first.</div>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">2.3</div>
+                    <h3 class="step-title">TOUR STRATEGICALLY</h3>
+                    <p class="step-body">Look past the staging and furniture — you're evaluating bones, not decor. Pay attention to: roof condition, HVAC age, water pressure, signs of water damage (stains on ceilings/walls), attic access, foundation cracks. Notice the neighborhood at different times of day. I'll point out things most buyers miss.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">2.4</div>
+                    <h3 class="step-title">ANALYZING THE PRICE</h3>
+                    <p class="step-body">Before we write any offer, I'll pull comparable sales (comps) from the last 90 days to determine if the asking price is fair, low, or high. We'll look at price per square foot, days on market, and the condition of the home relative to what's sold. This analysis drives our offer strategy.</p>
+                    <div class="step-tip"><strong>Patrick's tip:</strong> A home that's been on market 60+ days has motivated sellers. Let's find out why it hasn't sold.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PHASE 3: UNDER CONTRACT -->
+    <section class="phase-section" id="phase-3">
+        <div class="container">
+            <div class="phase-header">
+                <div class="phase-number">03</div>
+                <div class="phase-title-block">
+                    <p class="phase-label">The Offer</p>
+                    <h2 class="phase-title">MAKING AN OFFER & GOING UNDER CONTRACT</h2>
+                    <span class="phase-timeline">Timeline: Days 1–5 After Acceptance</span>
+                </div>
+            </div>
+            <div class="steps-grid">
+                <div class="step-card">
+                    <div class="step-number">3.1</div>
+                    <h3 class="step-title">CRAFTING YOUR OFFER</h3>
+                    <p class="step-body">Your offer includes: purchase price, financing terms, earnest money amount, closing date, and contingencies (inspection, financing, appraisal). I'll advise you on the right offer price and strategy based on comps and market conditions. In multiple-offer situations, we may need to sharpen the price, waive minor contingencies, or write an escalation clause.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">3.2</div>
+                    <h3 class="step-title">EARNEST MONEY (EM)</h3>
+                    <p class="step-body">Earnest money is a good-faith deposit — typically 1–2% of the purchase price in SC. It shows the seller you're serious. It's held in escrow by the closing attorney and applied to your closing costs at settlement. If you back out for a valid reason within your contingency periods, you get it back. If you back out without cause after contingencies expire, you may forfeit it.</p>
+                    <div class="step-tip"><strong>In SC:</strong> EM is typically due within 3 business days of acceptance. Have it ready.</div>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">3.3</div>
+                    <h3 class="step-title">DUE DILIGENCE PERIOD</h3>
+                    <p class="step-body">South Carolina uses a Due Diligence (DD) period — typically 10–14 days. During this window, you can inspect the property, review documents, and back out of the deal for ANY reason and get your earnest money back. This is your investigation window. Use it. Once DD expires, you're committed — backing out means losing your earnest money.</p>
+                    <div class="step-tip"><strong>Critical:</strong> Every day of Due Diligence matters. Schedule your inspection in the first 2–3 days, not the last.</div>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">3.4</div>
+                    <h3 class="step-title">NOTIFY YOUR LENDER IMMEDIATELY</h3>
+                    <p class="step-body">The moment we're under contract, contact your lender. They'll need the executed purchase agreement to start processing your loan. Time is your enemy here — lenders need 21–30 days minimum. Don't wait. Also contact your insurance agent to start shopping homeowner's insurance — your lender will require proof of coverage before closing.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PHASE 4: INSPECTIONS -->
+    <section class="phase-section" id="phase-4">
+        <div class="container">
+            <div class="phase-header">
+                <div class="phase-number">04</div>
+                <div class="phase-title-block">
+                    <p class="phase-label">Due Diligence</p>
+                    <h2 class="phase-title">INSPECTIONS & REPAIRS</h2>
+                    <span class="phase-timeline">Timeline: Days 1–10 of Due Diligence</span>
+                </div>
+            </div>
+            <div class="steps-grid">
+                <div class="step-card">
+                    <div class="step-number">4.1</div>
+                    <h3 class="step-title">GENERAL HOME INSPECTION</h3>
+                    <p class="step-body">This is your single most important DD task. A licensed inspector will spend 2–4 hours evaluating the home from attic to crawl space. They'll assess: structural components, roof, HVAC, plumbing, electrical, insulation, windows, and appliances. You'll receive a detailed written report. Cost: $350–$550. Always attend — the inspector will walk you through findings in person.</p>
+                    <div class="step-tip"><strong>Schedule within 48 hours of going under contract.</strong> Good inspectors book fast.</div>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">4.2</div>
+                    <h3 class="step-title">ADDITIONAL INSPECTIONS</h3>
+                    <p class="step-body">Depending on the home, you may also need: <strong>CL100 Termite/WDO Inspection</strong> (mandatory for VA loans, recommended for all — ~$75–$150) · <strong>Radon Test</strong> (~$150) · <strong>Septic Inspection</strong> if on well/septic (~$300–$600) · <strong>Pool Inspection</strong> if applicable · <strong>Chimney Inspection</strong> if there's a fireplace. Budget for these. Knowledge is power.</p>
+                    <div class="step-tip"><strong>VA Loan buyers:</strong> CL100 termite inspection is mandatory. Seller typically pays — negotiate this upfront.</div>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">4.3</div>
+                    <h3 class="step-title">REVIEWING THE REPORTS</h3>
+                    <p class="step-body">Every inspection report will list issues. Don't panic — no home is perfect. We'll review the reports together and categorize findings: safety items (deal-breakers if not fixed), major systems (roof, HVAC, plumbing, electrical), and cosmetic/minor items (you handle these after closing). Focus on what's material, not what's cosmetic.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">4.4</div>
+                    <h3 class="step-title">REPAIR NEGOTIATIONS</h3>
+                    <p class="step-body">After inspections, you have three options: request the seller repair specific items before closing, ask for a price reduction or closing cost credit, or accept the home as-is. I'll help you craft a strategic repair addendum that focuses on legitimate items — not a laundry list that irritates the seller. Reasonable requests get results. Unreasonable ones lose deals.</p>
+                    <div class="step-tip"><strong>Strategy:</strong> Ask for safety items and major systems. Skip cosmetic items — you'll get further.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PHASE 5: APPRAISAL & LOAN -->
+    <section class="phase-section" id="phase-5">
+        <div class="container">
+            <div class="phase-header">
+                <div class="phase-number">05</div>
+                <div class="phase-title-block">
+                    <p class="phase-label">The Financing</p>
+                    <h2 class="phase-title">APPRAISAL & LOAN PROCESSING</h2>
+                    <span class="phase-timeline">Timeline: Days 10–30 After Contract</span>
+                </div>
+            </div>
+            <div class="steps-grid">
+                <div class="step-card">
+                    <div class="step-number">5.1</div>
+                    <h3 class="step-title">THE APPRAISAL</h3>
+                    <p class="step-body">Your lender will order an appraisal — a licensed appraiser visits the property and determines its market value. The bank will only lend against the appraised value, not necessarily the purchase price. If the home appraises below the purchase price, you have three options: negotiate the price down with the seller, pay the difference in cash, or walk away. Cost: $500–$750, paid by buyer.</p>
+                    <div class="step-tip"><strong>VA appraisals:</strong> VA appraisals also check minimum property requirements (MPR). The home must meet VA standards.</div>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">5.2</div>
+                    <h3 class="step-title">UNDERWRITING</h3>
+                    <p class="step-body">After the appraisal, your file goes to underwriting — the lender's final review of your income, assets, credit, and the property. The underwriter may issue "conditions" — additional documents or explanations they need. Respond to every underwriter request within 24 hours. Delays here push your closing date. Your lender will issue one of three decisions: Approved, Approved with Conditions, or Denied.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">5.3</div>
+                    <h3 class="step-title">TITLE SEARCH</h3>
+                    <p class="step-body">The closing attorney performs a title search to ensure the seller legally owns the property and there are no liens, judgments, or title defects. In SC, real estate closings are conducted by attorneys — not title companies. You'll also purchase title insurance (lender's policy required, owner's policy highly recommended — one-time fee at closing).</p>
+                    <div class="step-tip"><strong>Owner's title insurance</strong> protects you from future claims against the title. Don't skip it.</div>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">5.4</div>
+                    <h3 class="step-title">CLEAR TO CLOSE (CTC)</h3>
+                    <p class="step-body">This is the magic phrase. When your lender says "Clear to Close," every condition has been met and the loan is approved. You'll receive your Closing Disclosure (CD) at least 3 business days before closing — review it carefully. Compare it to your Loan Estimate. Question anything that changed. Once you sign the CD, you're in the home stretch.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PHASE 6: CLOSING -->
+    <section class="phase-section" id="phase-6">
+        <div class="container">
+            <div class="phase-header">
+                <div class="phase-number">06</div>
+                <div class="phase-title-block">
+                    <p class="phase-label">The Finish Line</p>
+                    <h2 class="phase-title">CLOSING DAY</h2>
+                    <span class="phase-timeline">Timeline: Day 30–45 After Contract</span>
+                </div>
+            </div>
+            <div class="steps-grid">
+                <div class="step-card">
+                    <div class="step-number">6.1</div>
+                    <h3 class="step-title">FINAL WALKTHROUGH</h3>
+                    <p class="step-body">24–48 hours before closing, we'll do a final walkthrough of the property. This isn't a second inspection — it's to verify the home is in the same condition as when you made the offer, all agreed-upon repairs were completed, and sellers have moved out. If anything is wrong, we address it before we get to the closing table, not after.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">6.2</div>
+                    <h3 class="step-title">WIRE YOUR FUNDS</h3>
+                    <p class="step-body">Your Closing Disclosure will show the exact amount needed to close. Wire these funds to the closing attorney 24 hours before closing — never wire same-day. <strong>Wire fraud is the #1 real estate scam.</strong> Always verify wire instructions by calling the closing attorney directly at a number you looked up yourself. Never trust wire instructions received by email alone.</p>
+                    <div class="step-tip"><strong>⚠️ WIRE FRAUD WARNING:</strong> Criminals hack email threads and send fake wire instructions. Verify by phone. Every time.</div>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">6.3</div>
+                    <h3 class="step-title">THE CLOSING TABLE</h3>
+                    <p class="step-body">In SC, closing happens at the closing attorney's office. Bring: government-issued photo ID (two forms preferred), certified funds if not wired, anything your lender specifically requested. Plan for 60–90 minutes of signing. You'll sign roughly 40–60 documents. The attorney will explain each one. Ask questions — this is a big deal.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">6.4</div>
+                    <h3 class="step-title">KEYS IN HAND 🎉</h3>
+                    <p class="step-body">Once all documents are signed and funds are disbursed, you'll receive the keys. In SC, possession is typically at closing — the home is yours. I'll be there with you. First things after closing: change all the locks, locate your water shutoff, circuit breaker, and HVAC filter. Transfer utilities if you haven't already. And celebrate — you earned it.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DO'S AND DON'TS -->
+    <section class="dos-donts" id="dos-donts">
+        <div class="container">
+            <h2>PROTECT YOUR DEAL</h2>
+            <p class="subtitle">From contract to closing, these rules keep your loan intact. Break them at your own risk.</p>
+            <div class="dd-grid">
+                <div class="dd-col dos">
+                    <h3>✓ DO THESE THINGS</h3>
+                    <div class="dd-item">
+                        <div class="dd-icon">✓</div>
+                        <div class="dd-text">
+                            <strong>Respond to your lender immediately</strong>
+                            <p>When underwriting requests documents, respond within 24 hours. Every delay is a day closer to losing your rate lock or missing your closing date.</p>
+                        </div>
+                    </div>
+                    <div class="dd-item">
+                        <div class="dd-icon">✓</div>
+                        <div class="dd-text">
+                            <strong>Keep paying all bills on time</strong>
+                            <p>Every payment — credit cards, car loans, student loans, rent — must be paid on time through closing. One 30-day late can tank your approval.</p>
+                        </div>
+                    </div>
+                    <div class="dd-item">
+                        <div class="dd-icon">✓</div>
+                        <div class="dd-text">
+                            <strong>Keep saving money</strong>
+                            <p>Continue building your cash reserves. You'll need funds for closing costs, moving, and immediate needs after move-in. Lenders like to see reserves.</p>
+                        </div>
+                    </div>
+                    <div class="dd-item">
+                        <div class="dd-icon">✓</div>
+                        <div class="dd-text">
+                            <strong>Keep your bank statements clean</strong>
+                            <p>Large unexplained deposits will be questioned by underwriting. Every deposit over $1,000 needs to be sourced and documented.</p>
+                        </div>
+                    </div>
+                    <div class="dd-item">
+                        <div class="dd-icon">✓</div>
+                        <div class="dd-text">
+                            <strong>Get homeowner's insurance lined up early</strong>
+                            <p>Shop rates and have a policy ready at least one week before closing. Your lender will require proof of insurance to fund the loan.</p>
+                        </div>
+                    </div>
+                    <div class="dd-item">
+                        <div class="dd-icon">✓</div>
+                        <div class="dd-text">
+                            <strong>Stay in communication with me and your lender</strong>
+                            <p>If anything changes in your life — job, income, finances, family situation — tell us immediately. We can usually handle it if we know early.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="dd-col donts">
+                    <h3>✗ NEVER DO THESE</h3>
+                    <div class="dd-item">
+                        <div class="dd-icon">✗</div>
+                        <div class="dd-text">
+                            <strong>Open any new credit accounts</strong>
+                            <p>No new credit cards, store cards, or financing of any kind. Every new account dings your credit score and changes your debt profile.</p>
+                        </div>
+                    </div>
+                    <div class="dd-item">
+                        <div class="dd-icon">✗</div>
+                        <div class="dd-text">
+                            <strong>Finance a car or any large purchase</strong>
+                            <p>A new car payment changes your Debt-to-Income ratio and can cause your loan to be denied — even the day before closing. Wait until after you close.</p>
+                        </div>
+                    </div>
+                    <div class="dd-item">
+                        <div class="dd-icon">✗</div>
+                        <div class="dd-text">
+                            <strong>Make any large cash deposits</strong>
+                            <p>Underwriters track every large deposit. Gifted funds must be documented. Undocumented deposits raise red flags and cause major delays.</p>
+                        </div>
+                    </div>
+                    <div class="dd-item">
+                        <div class="dd-icon">✗</div>
+                        <div class="dd-text">
+                            <strong>Change jobs or employment status</strong>
+                            <p>Switching jobs — even for more pay — can reset your loan approval. Changing from salaried to self-employed is especially problematic. Talk to your lender first.</p>
+                        </div>
+                    </div>
+                    <div class="dd-item">
+                        <div class="dd-icon">✗</div>
+                        <div class="dd-text">
+                            <strong>Pay off collections without asking first</strong>
+                            <p>Counterintuitive, but paying off old collections can temporarily lower your credit score. Always consult your lender before touching old debts.</p>
+                        </div>
+                    </div>
+                    <div class="dd-item">
+                        <div class="dd-icon">✗</div>
+                        <div class="dd-text">
+                            <strong>Co-sign on anyone else's loan</strong>
+                            <p>Co-signing adds that debt to your DTI calculation, just like it's your own loan. It could push you over the qualifying threshold and kill your deal.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CLOSING COSTS -->
+    <section class="closing-costs">
+        <div class="container">
+            <h2>KNOW YOUR CLOSING COSTS</h2>
+            <p class="subtitle">Buyers typically pay 2–5% of the purchase price in closing costs. Here's what to expect in South Carolina.</p>
+            <div class="cost-grid">
+                <div class="cost-card">
+                    <h3>LOAN-RELATED COSTS</h3>
+                    <div class="cost-item"><span class="cost-name">Loan Origination Fee</span><span class="cost-range">0.5–1%</span></div>
+                    <div class="cost-item"><span class="cost-name">Appraisal Fee</span><span class="cost-range">$500–$750</span></div>
+                    <div class="cost-item"><span class="cost-name">Credit Report Fee</span><span class="cost-range">$25–$50</span></div>
+                    <div class="cost-item"><span class="cost-name">Rate Lock Fee</span><span class="cost-range">Varies</span></div>
+                    <div class="cost-item"><span class="cost-name">Prepaid Interest</span><span class="cost-range">Varies</span></div>
+                    <div class="cost-item"><span class="cost-name">PMI (if &lt;20% down)</span><span class="cost-range">0.5–1.5%/yr</span></div>
+                    <div class="cost-total"><span>Typical Range</span><span>$2,500–$5,000+</span></div>
+                </div>
+                <div class="cost-card">
+                    <h3>CLOSING & TITLE COSTS</h3>
+                    <div class="cost-item"><span class="cost-name">Attorney Closing Fee</span><span class="cost-range">$750–$1,200</span></div>
+                    <div class="cost-item"><span class="cost-name">Title Search</span><span class="cost-range">$150–$300</span></div>
+                    <div class="cost-item"><span class="cost-name">Owner's Title Insurance</span><span class="cost-range">$500–$1,500</span></div>
+                    <div class="cost-item"><span class="cost-name">Recording Fees</span><span class="cost-range">$100–$200</span></div>
+                    <div class="cost-item"><span class="cost-name">SC State Tax/Stamps</span><span class="cost-range">$1.85/$500 value</span></div>
+                    <div class="cost-item"><span class="cost-name">Homeowner's Insurance (1yr)</span><span class="cost-range">$1,200–$2,500</span></div>
+                    <div class="cost-total"><span>Typical Range</span><span>$3,500–$7,000+</span></div>
+                </div>
+            </div>
+            <p style="text-align: center; margin-top: 30px; color: var(--gray); font-size: 15px;">VA loans eliminate many of these costs. Ask about seller-paid closing costs — in some markets, we can negotiate the seller to cover 3–6% of your closing costs.</p>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta">
+        <div class="container">
+            <h2>READY TO START YOUR JOURNEY?</h2>
+            <p>You've got the roadmap. Now let's get you into a home. I'll be with you every step of the way.</p>
+            <div class="cta-buttons">
+                <a href="mortgage-calculator.html" class="btn">Calculate Your Payment</a>
+                <a href="index.html#contact" class="btn btn-outline">Talk to Patrick</a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div>
+                    <h4>PATRICK GODWIN</h4>
+                    <p>REALTOR® | Real Broker, LLC<br>Serving Columbia, Chapin, Lexington & the South Carolina Midlands</p>
+                </div>
+                <div>
+                    <h4>CONTACT</h4>
+                    <p><a href="tel:8034132887">(803) 413-2887</a><br>
+                    <a href="mailto:patrickgodwin5@gmail.com">patrickgodwin5@gmail.com</a></p>
+                </div>
+                <div>
+                    <h4>RESOURCES</h4>
+                    <p>
+                        <a href="mortgage-calculator.html">Mortgage Calculator</a><br>
+                        <a href="military-pcs.html">Military PCS Guide</a><br>
+                        <a href="first-time-buyers.html">First Time Buyers</a><br>
+                        <a href="seller-guide.html">Seller Guide</a><br>
+                        <a href="market-report.html">Market Report</a><br>
+                        <a href="home-value.html">Home Value</a>
+                    </p>
+                </div>
+            </div>
+            <div class="footer-bottom">© 2026 Patrick Godwin. All rights reserved. | Real Broker, LLC</div>
+        </div>
+    </footer>
+
+    <script>
+        function toggleMobileNav() {
+            const navLinks = document.querySelector('.nav-links');
+            navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
+            navLinks.style.position = 'fixed';
+            navLinks.style.top = '80px';
+            navLinks.style.left = '0';
+            navLinks.style.right = '0';
+            navLinks.style.background = '#fff';
+            navLinks.style.flexDirection = 'column';
+            navLinks.style.padding = '30px';
+            navLinks.style.gap = '25px';
+            navLinks.style.zIndex = '999';
+            navLinks.style.boxShadow = '0 10px 30px rgba(0,0,0,0.1)';
+        }
+    </script>
+</body>
+</html>
